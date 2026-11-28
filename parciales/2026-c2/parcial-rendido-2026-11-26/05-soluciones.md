@@ -50,30 +50,30 @@ preMezclar (Mezcla r1 r2)       = juntar (preMezclar r1) (preMezclar r2)
 preMezclar (Montaje r1 r2 r3)   =
   Montaje (preMezclar r1) (preMezclar r2) (preMezclar r3)
 
-resolverSustituidos :: Receta -> Receta
-resolverSustituidos (Ingrediente n g ss) = Ingrediente n g ss
-resolverSustituidos (Sustituto f r1 r2)  =
-  if f (saboresDe r1) then resolverSustituidos r1      -- r1 original en la condición
-                      else resolverSustituidos r2
-resolverSustituidos (Mezcla r1 r2)       =
-  Mezcla (resolverSustituidos r1) (resolverSustituidos r2)
-resolverSustituidos (Montaje r1 r2 r3)   =
-  Montaje (resolverSustituidos r1) (resolverSustituidos r2) (resolverSustituidos r3)
+resolverSustitutos :: Receta -> Receta
+resolverSustitutos (Ingrediente n g ss) = Ingrediente n g ss
+resolverSustitutos (Sustituto f r1 r2)  =
+  if f (saboresDe r1) then resolverSustitutos r1      -- r1 original en la condición
+                      else resolverSustitutos r2
+resolverSustitutos (Mezcla r1 r2)       =
+  Mezcla (resolverSustitutos r1) (resolverSustitutos r2)
+resolverSustitutos (Montaje r1 r2 r3)   =
+  Montaje (resolverSustitutos r1) (resolverSustitutos r2) (resolverSustitutos r3)
 ```
 
 ## Ejercicio 2 - Demostración
 
 ```
 PROP: ¿ para todo n. pesoTotal . escalarPorciones n = (*n) . pesoTotal ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+¿ para todo n. para todo r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
 
-Sea n :: Int cualquiera.
-Por principio de extensionalidad, quiero ver que:
-¿ para toda r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
+Por def. de (.), en ambos lados, es equivalente decir
+¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
 
-Por def. de (.), es equivalente decir:
-¿ para toda r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
-
-Por principio de inducción estructural sobre la estructura de r.
+Sea r :: Receta, n :: Int.
+Por principio de inducción estructural, sobre la estructura de r.
 
 casoBase) r = Ingrediente m g ss
   TI) ¿ pesoTotal (escalarPorciones n (Ingrediente m g ss))
@@ -110,7 +110,7 @@ LI)  pesoTotal (escalarPorciones n (Ingrediente m g ss))
 LD)  (*n) (pesoTotal (Ingrediente m g ss))
 =                                                      -- pesoTotal.1
      (*n) g
-=                                                      -- def. (*n)
+=                                                      -- sección de operadores
      g * n
 =                                                      -- conmutatividad de (*)
      n * g
@@ -160,11 +160,11 @@ LI)  pesoTotal (escalarPorciones n (Mezcla r1 r2))
 LD)  (*n) (pesoTotal (Mezcla r1 r2))
 =                                                      -- pesoTotal.3
      (*n) (pesoTotal r1 + pesoTotal r2)
-=                                                      -- def. (*n)
+=                                                      -- sección de operadores
      (pesoTotal r1 + pesoTotal r2) * n
 =                                                      -- distributiva de (*) sobre (+)
      pesoTotal r1 * n + pesoTotal r2 * n
-=                                                      -- def. (*n), en ambos sumandos
+=                                                      -- sección de operadores, en ambos sumandos
      (*n) (pesoTotal r1) + (*n) (pesoTotal r2)
 VALE ESTE CASO
 
@@ -188,13 +188,13 @@ LI)  pesoTotal (escalarPorciones n (Montaje r1 r2 r3))
 LD)  (*n) (pesoTotal (Montaje r1 r2 r3))
 =                                                      -- pesoTotal.4
      (*n) (pesoTotal r1 + pesoTotal r2 + pesoTotal r3)
-=                                                      -- def. (*n)
+=                                                      -- sección de operadores
      (pesoTotal r1 + pesoTotal r2 + pesoTotal r3) * n
 =                                                      -- distributiva de (*) sobre (+)
      (pesoTotal r1 + pesoTotal r2) * n + pesoTotal r3 * n
 =                                                      -- distributiva de (*) sobre (+)
      pesoTotal r1 * n + pesoTotal r2 * n + pesoTotal r3 * n
-=                                                      -- def. (*n), en los tres sumandos
+=                                                      -- sección de operadores, en los tres sumandos
      (*n) (pesoTotal r1) + (*n) (pesoTotal r2) + (*n) (pesoTotal r3)
 VALE ESTE CASO
 
@@ -202,9 +202,10 @@ La propiedad vale (con los lemas que siguen).
 
 
 LEMA-SABORES
-¿ para todo n. para toda r. saboresDe (escalarPorciones n r) = saboresDe r ?
-
-Sea n cualquiera. Por inducción estructural sobre la estructura de r.
+¿ para todo n. para todo r. saboresDe (escalarPorciones n r) = saboresDe r ?
+DEM:
+Sea r :: Receta, n :: Int.
+Por principio de inducción estructural, sobre la estructura de r.
 
 casoBase) r = Ingrediente m g ss
   TI) ¿ saboresDe (escalarPorciones n (Ingrediente m g ss))
@@ -290,9 +291,10 @@ La propiedad vale.
 
 
 LEMA-IF
-¿ para toda h, c :: Bool, x, y. h (if c then x else y) = if c then h x else h y ?
-
-Sean h, x, y cualesquiera. Por análisis de casos sobre c.
+¿ para todo h. para todo c. para todo x. para todo y. h (if c then x else y) = if c then h x else h y ?
+DEM:
+Sean h :: a -> b, c :: Bool, x :: a, y :: a.
+Por análisis de casos sobre c.
 (Acá c = f (saboresDe r1), con f total y r1 finita: no es ⊥.
  Si c pudiera ser ⊥, haría falta que h sea estricta; (*n) lo es.)
 
@@ -394,8 +396,8 @@ ingredientesDelNivel' = flip (foldReceta
 preMezclar' :: Receta -> Receta
 preMezclar' = foldReceta Ingrediente Sustituto juntar Montaje
 
-resolverSustituidos' :: Receta -> Receta
-resolverSustituidos' = recReceta
+resolverSustitutos' :: Receta -> Receta
+resolverSustitutos' = recReceta
   Ingrediente
   (\f r1 s1 _ s2 -> if f (saboresDe r1) then s1 else s2)
   (\_ s1 _ s2 -> Mezcla s1 s2)
@@ -423,7 +425,7 @@ listaDeCompras =
   . groupBy (\x y -> fst x == fst y)
   . sortBy (\x y -> compare (fst x) (fst y))
   . ingredientes
-  . resolverSustituidos
+  . resolverSustitutos
 
 -- supone que la despensa no repite nombres
 alcanzaLaDespensa :: [(Nombre, Gramos)] -> Receta -> Bool

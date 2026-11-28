@@ -52,7 +52,16 @@ Ecuaciones de lista usadas: `length.1: length [] = 0`, `length.2: length (x:xs) 
 
 ### 4a) `¿ cantJugadores = length . nombres ?`
 
-Por extensionalidad, sea `t` un Torneo cualquiera; se prueba `¿ cantJugadores t = (length . nombres) t ?`, o sea (def (.)) `¿ cantJugadores t = length (nombres t) ?`. Inducción estructural sobre `t`.
+```
+PROP: ¿ cantJugadores = length . nombres ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo t. cantJugadores t = (length . nombres) t ?
+Por def. de (.), es equivalente decir
+    ¿ para todo t. cantJugadores t = length (nombres t) ?
+Sea t :: Torneo.
+Por principio de inducción estructural, sobre la estructura de t.
+```
 
 ```
 casoBase1) t = Libre
@@ -95,7 +104,20 @@ casoInductivo)
 Rúbrica: extensionalidad y desplegar `(.)` 3; casos/HI/TI 4; cada caso 2.5 (justificaciones), cierre 0.5.
 
 ### 4b) `¿ puntajeTotal = sum . puntajes ?`
-Igual que 4a con `SUM-APP`. Casos:
+Se usa `SUM-APP`.
+
+```
+PROP: ¿ puntajeTotal = sum . puntajes ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo t. puntajeTotal t = (sum . puntajes) t ?
+Por def. de (.), es equivalente decir
+    ¿ para todo t. puntajeTotal t = sum (puntajes t) ?
+Sea t :: Torneo.
+Por principio de inducción estructural, sobre la estructura de t.
+```
+
+Casos:
 ```
 casoBase1)  LI: puntajeTotal Libre = 0 (puntajeTotal.1)
             LD: sum (puntajes Libre) = sum [] (puntajes.1) = 0 (sum.1)             VALE ESTE CASO
@@ -110,7 +132,15 @@ casoInductivo) HI1: ¡ puntajeTotal a = sum (puntajes a) !   HI2 idem b
 ```
 
 ### 4c) `¿ puntajes (escalar k t) = map (k*) (puntajes t) ?`
-Sin extensionalidad (k y t fijos). Inducción sobre `t`, `k` cualquiera fijo.
+No es una igualdad de funciones: no hace falta extensionalidad.
+
+```
+PROP: ¿ para todo k. para todo t. puntajes (escalar k t) = map (k*) (puntajes t) ?
+DEM:
+Sea t :: Torneo, k :: Int.
+Por principio de inducción estructural, sobre la estructura de t.
+```
+
 ```
 casoBase1) TI: ¿ puntajes (escalar k Libre) = map (k*) (puntajes Libre) ?
 casoBase2) TI: ¿ puntajes (escalar k (Jugador n p)) = map (k*) (puntajes (Jugador n p)) ?

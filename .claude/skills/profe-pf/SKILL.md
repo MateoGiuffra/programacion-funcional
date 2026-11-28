@@ -6,6 +6,7 @@ description: Destrabar demostraciones de Programación Funcional (UNQ, Haskell) 
 # profe-pf: destrabar demos
 
 Complementa a `profe` (tono corto, simple, proactivo). Acá va lo específico de PF.
+Para explicar un tema usar `profe-explicador-pf`; para corregir o poner nota, `profe-calificador-pf`.
 Antes de ayudar, respetar las memorias: `convenciones_demostraciones_pf` (notación HI/TI, LI/LD, `¡ ! ¿ ?`, lemas nombrados, `VALE ESTE CASO`) y `feedback_sin_arboles_generales_pf` (nada de `[T]` recursivo al inventar tipos).
 Detalle en [patrones.md](patrones.md): errores reales del usuario, cheatsheet, plantilla, **3b estilo real del profe (ejemplo LI/LD, lemas)** y **3c checklist de corrección de demos** (usarla al revisar resoluciones del usuario).
 Referencias del repo: `global/ayudas/demos.md` (frases exactas), `global/demos-template.hs`, `parciales/resolucion/mia/*.hs` (sus demos).
@@ -19,10 +20,29 @@ Pistas graduales. Nunca volcar la demo entera de entrada.
 Reglas: respuestas cortas, un paso por vez, que el usuario escriba. Si el usuario pega su demo: primero decir si el esqueleto está bien, después señalar UN error a la vez (ver errores recurrentes), no reescribir.
 Siempre cerrar con la próxima acción chica ("probá el caso base y pegámelo").
 
+## Planteo (formato OBLIGATORIO, confirmado por el usuario tras el parcial 2026-c2)
+Usarlo en toda demo que se muestre y exigirlo en toda demo que se corrija. Va completo ANTES de los casos:
+```
+PROP: ¿ para todo n. pesoTotal . escalarPorciones n = (*n) . pesoTotal ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo n. para todo r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
+Por def. de (.), en ambos lados, es equivalente decir
+    ¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
+Sea r :: Receta, n :: Int.
+Por principio de inducción estructural, sobre la estructura de r.
+```
+Chequear en orden: (1) `PROP:` declarada, con `¿ ?` y sus `para todo`; (2) `DEM:`; (3) paréntesis en ambos lados al agregar el argumento; (4) `para todo n` primero y `r` adentro; (5) `(.)` desarmado en ambos lados; (6) `Sea ...` con tipos antes de inducir; (7) sobre qué se induce.
+**Excepción: el parámetro cambia en la recursión** (ej. `intensidadRestante (i + p) r`). No fijarlo: si hacés `Sea i`, la HI solo vale para ese `i` y no se puede usar con `i + p`. Presentar solo la variable inducida (`Sea r :: Red.`) y dejar `para todo i.` escrito en la PROP, las HI y las TI; dentro de cada caso, `Sea i :: Ataque.` Antes de escribir el `Sea`, mirar las ecuaciones: ¿alguna llamada recursiva cambia el parámetro?
+Si la propiedad no es una igualdad de funciones: `PROP:`, `DEM:`, `Sea ...` y el principio que se usa (sin extensionalidad).
+Los lemas se plantean igual: `LEMA-X) ¿ para todo ... ?`, `DEM:`, `Sea ...`, principio. No olvidar el `para todo` de los parámetros.
+
+**Qué baja la nota:** ver `parciales/2026-c2/parcial-rendido-2026-11-26/06-criterio-de-correccion.md` (inferido de 3 parciales corregidos; son letras, no puntos).
+
 ## Método para atacar una demo (en este orden)
-1. **Copiar el enunciado tal cual** y marcar: ¿hay parámetros extra (`k`, `i`, `f`) que quedan fijos? ¿es igualdad de funciones (point-free) o puntual?
-2. **Extensionalidad** si es `f . g = h`: `¿ para toda x. (f . g) x = h x ?`. Un cuantificador por función, no más.
-3. **Desarmar compose** con paréntesis correctos (ver parsing abajo): `(f . g) x = f (g x)`. Solo la aplicación inmediata; no tocar lo que quede a la derecha.
+1. **Escribir `PROP:`** con el enunciado tal cual y marcar: ¿hay parámetros extra (`k`, `i`, `f`)? ¿es igualdad de funciones (point-free) o puntual? Abajo `DEM:`.
+2. **Extensionalidad** si es `f . g = h`: `¿ para toda x. (f . g) x = h x ?`, conservando adelante los `para todo` que ya estaban. Un cuantificador por función, no más.
+3. **Desarmar compose** en ambos lados con paréntesis correctos (ver parsing abajo): `(f . g) x = f (g x)`. Solo la aplicación inmediata; no tocar lo que quede a la derecha.
 4. **Elegir sobre qué inducir**: la variable del tipo recursivo que las funciones del LI consumen "de afuera hacia adentro" (la que se pattern-matchea en la función más externa). Los parámetros extra quedan fijos. Si hay dos candidatas, inducir sobre la que la función externa abre primero.
 5. **Planteo de casos**: uno por constructor; `casoBase)` (sin recursivos) y `casoInductivo)` (con HI por cada campo recursivo: HI1, HI2...). Escribir `¡HI!` y `¿TI?` sustituyendo la variable en AMBOS lados de la igualdad. Solo la variable inducida se abre; las demás quedan genéricas (NO ponerlas en `[]` en el caso base).
 6. **LI y LD en paralelo**: desarrollar cada lado con una justificación por paso. Empezar por el lado más complicado; el otro suele ser 1-2 pasos. Objetivo: que ambos lleguen a la misma expresión.

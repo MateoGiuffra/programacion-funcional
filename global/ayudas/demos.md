@@ -17,35 +17,38 @@ Columna 1: el signo `=`. Columna 2: el paso (expresión). Columna 3: la justific
 Esto es lo que se escribe, en este orden, con estas palabras. Reemplazar lo que está entre
 `< >`.
 
-**Paso 0 — solo si la propiedad tiene un parámetro extra que NO es el tipo recursivo**
-(algo tipo "para todo `k`, ..." o "para todo `env`, ..." al lado de una igualdad de
-funciones). Fijalo antes de arrancar:
+**Paso 0 — declarar la propiedad**, con sus `para todo`:
 ```
-Sea <var> :: <tipo> un/a <qué es> cualquiera, fijo y arbitrario (dado por el "para todo <var>" del enunciado).
+PROP: ¿ para todo <param>. <LADO IZQUIERDO> = <LADO DERECHO> ?
+DEM:
 ```
 
 **Paso 1 — principio de extensionalidad** (cuando la propiedad está escrita como igualdad
-de funciones, sin nombrar el argumento del tipo recursivo — point-free):
+de funciones, sin nombrar el argumento del tipo recursivo — point-free). El `para todo` que
+ya estaba queda primero, y van paréntesis en ambos lados:
 ```
-Por principio de extensionalidad, siendo <var> un/a <TIPO RECURSIVO> cualquiera, quiero ver que:
-¿ para todo <var>. <LADO IZQUIERDO> <var> = <LADO DERECHO> <var> ?
+Por principio de extensionalidad, es equivalente decir
+¿ para todo <param>. para todo <var>. (<LADO IZQUIERDO>) <var> = (<LADO DERECHO>) <var> ?
 ```
 
 **Paso 2 — desarmar operadores punto-libre si hace falta** (compose, flip, etc. — uno por
 cada operador que quede aplicado):
 ```
-por def. de compose, es equivalente decir:
-¿ para todo <var>. <forma desarmada izquierda> = <forma desarmada derecha> ?
+Por def. de (.), en ambos lados, es equivalente decir
+¿ para todo <param>. para todo <var>. <forma desarmada izquierda> = <forma desarmada derecha> ?
 ```
 
-**Paso 3 — anunciar qué tipo de demo sigue.** Si es sobre la estructura de un tipo de dato:
+**Paso 3 — presentar las variables y anunciar qué tipo de demo sigue.** Si es sobre la estructura de un tipo de dato:
 ```
-por principio de induccion estructural sobre la estructura de <var>
+Sea <var> :: <Tipo>, <param> :: <Tipo>.
+Por principio de inducción estructural, sobre la estructura de <var>.
 ```
+**Ojo:** si un parámetro cambia en la llamada recursiva (ej. `i + p`), no lo pongas en el `Sea`: dejá `para todo i.` en la HI y en la TI.
+
 Si es un análisis de casos sobre valores (no sobre un tipo recursivo — por ejemplo, sobre
 qué constructor concreto puede tener un `Value`, o sobre `True`/`False` de un booleano):
 ```
-por analisis de casos sobre <var1>, <var2>, ...
+Por análisis de casos sobre <var1>, <var2>, ...
 ```
 
 **Paso 4 — planteo de los casos** (uno por cada constructor del tipo, o uno por cada caso
@@ -98,11 +101,12 @@ La propiedad vale.
 
 | Situación | Frase exacta a escribir |
 |---|---|
-| Fijar el parámetro extra antes de extensionalidad | `Sea <var> :: <tipo> cualquiera, fijo y arbitrario (dado por el "para todo <var>" del enunciado).` |
-| Aplicar extensionalidad | `Por principio de extensionalidad, siendo <var> un/a <TIPO> cualquiera, quiero ver que:` |
-| Desarmar `(.)` | `por def. de compose, es equivalente decir:` |
+| Declarar la propiedad | `PROP: ¿ para todo <param>. <propiedad> ?` y abajo `DEM:` |
+| Aplicar extensionalidad | `Por principio de extensionalidad, es equivalente decir` |
+| Desarmar `(.)` | `Por def. de (.), en ambos lados, es equivalente decir` |
+| Presentar las variables | `Sea <var> :: <Tipo>, <param> :: <Tipo>.` |
 | Desarmar `flip` | `por def. de flip, es equivalente decir:` (o como justificación de un solo paso: `flip`) |
-| Anunciar inducción estructural | `por principio de induccion estructural sobre la estructura de <var>` |
+| Anunciar inducción estructural | `Por principio de inducción estructural, sobre la estructura de <var>.` |
 | Anunciar análisis de casos | `por analisis de casos sobre <var1>, <var2>, ...` |
 | Nombrar un caso base | `casoBase<N>) siendo <parámetros> cualquiera. <var> = <Constructor>` |
 | Nombrar un caso inductivo | `casoInductivo<N>) siendo <parámetros> cualquiera. <var> = <Constructor>` |

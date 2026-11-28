@@ -7,6 +7,11 @@ Verificado con GHC: la base compila y las tres propiedades valen sobre los ejemp
 Inducción estructural sobre `xs` (`y` queda como está). El `if` obliga a abrir dos casos sobre `x > y`.
 
 ```
+PROP: ¿ para todo y. para todo xs. cantidad (mayores y xs) + cantidad (noMayores y xs) = cantidad xs ?
+DEM:
+Sea xs :: Lista, y :: Int.
+Por principio de inducción estructural, sobre la estructura de xs.
+
 casoBase) xs = Vacia
     ¿ cantidad (mayores y Vacia) + cantidad (noMayores y Vacia) = cantidad Vacia ?
 
@@ -82,14 +87,14 @@ La propiedad vale.
 Extensionalidad sobre la lista; luego inducción sobre `xs`. Acá **la misma condición `x > y` aparece dos veces** (una por cada `mayores`): fijado su valor en el primer `if`, el segundo se resuelve con ese mismo valor.
 
 ```
-Sea y un Int cualquiera.
-
-Por principio de extensionalidad, siendo xs una Lista cualquiera, quiero ver que:
-    ¿ (mayores y . mayores y) xs = mayores y xs ?
-por def. de compose, es equivalente decir:
-    ¿ mayores y (mayores y xs) = mayores y xs ?
-
-por principio de induccion estructural sobre la estructura de xs
+PROP: ¿ para todo y. mayores y . mayores y = mayores y ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo y. para todo xs. (mayores y . mayores y) xs = (mayores y) xs ?
+Por def. de (.), es equivalente decir
+    ¿ para todo y. para todo xs. mayores y (mayores y xs) = mayores y xs ?
+Sea xs :: Lista, y :: Int.
+Por principio de inducción estructural, sobre la estructura de xs.
 
 casoBase) xs = Vacia
     ¿ mayores y (mayores y Vacia) = mayores y Vacia ?
@@ -163,14 +168,14 @@ La propiedad vale.
 Igual que la 2, pero **las condiciones son distintas** (`x > y` y `x > z`): no hay atajo, se abren los 4 casos combinados.
 
 ```
-Sean y y z Int cualesquiera.
-
-Por principio de extensionalidad, siendo xs una Lista cualquiera, quiero ver que:
-    ¿ (mayores y . mayores z) xs = (mayores z . mayores y) xs ?
-por def. de compose, es equivalente decir:
-    ¿ mayores y (mayores z xs) = mayores z (mayores y xs) ?
-
-por principio de induccion estructural sobre la estructura de xs
+PROP: ¿ para todo y. para todo z. mayores y . mayores z = mayores z . mayores y ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo y. para todo z. para todo xs. (mayores y . mayores z) xs = (mayores z . mayores y) xs ?
+Por def. de (.), en ambos lados, es equivalente decir
+    ¿ para todo y. para todo z. para todo xs. mayores y (mayores z xs) = mayores z (mayores y xs) ?
+Sea xs :: Lista, y :: Int, z :: Int.
+Por principio de inducción estructural, sobre la estructura de xs.
 
 casoBase) xs = Vacia
     ¿ mayores y (mayores z Vacia) = mayores z (mayores y Vacia) ?

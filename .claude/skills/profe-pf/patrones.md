@@ -100,17 +100,14 @@ Nota: las definiciones exactas (nº de ecuación) son las del enunciado/TP; si e
 
 ```
 {-
-PROPIEDAD: f . g = h        (enunciado literal)
-
-Sea k :: ... cualquiera, fijo y arbitrario   -- solo si hay parámetro extra
-
-por principio de extensionalidad, siendo x un/a T cualquiera, quiero ver que:
-¿ para toda x. (f . g) x = h x ?
-
-por def. de compose, es equivalente decir:
-¿ para toda x. f (g x) = h x ?
-
-por principio de inducción estructural sobre la estructura de x
+PROP: ¿ para todo k. f . g k = h k . f ?        (enunciado literal)
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo k. para todo x. (f . g k) x = (h k . f) x ?
+Por def. de (.), en ambos lados, es equivalente decir
+    ¿ para todo k. para todo x. f (g k x) = h k (f x) ?
+Sea x :: T, k :: K.
+Por principio de inducción estructural, sobre la estructura de x.
 
 casoBase) siendo <params> cualquiera. x = Base
 ¿ f (g Base) = h Base ?
@@ -213,7 +210,7 @@ Rasgos observados (el profe NO hace todo como el usuario):
 ## 3c. Checklist de corrección de demos (lo que el profe exige; usar al revisar las del usuario)
 
 Revisar en este orden y señalar UN ítem fallado a la vez (pistas graduales):
-1. [ ] **Enunciado** con `¿ ... ?`; si hay `(.)`/igualdad de funciones: extensionalidad ("para todo x ...") y desplegar `(.)` una vez. Compose bien parseado (E1).
+1. [ ] **Planteo completo** (formato obligatorio en SKILL.md): `PROP:` con `¿ ... ?`, `DEM:`; si hay `(.)`/igualdad de funciones: extensionalidad con paréntesis en ambos lados y `para todo <param>` antes que la variable nueva; desplegar `(.)` en ambos lados; `Sea ...` con tipos; principio y variable. Compose bien parseado (E1).
 2. [ ] **Variable de inducción** correcta; el tipo recursivo; parámetros fijos genéricos; casos base sin fijar otras variables.
 3. [ ] **Casos planteados antes** de desarrollar: uno por constructor, ni uno más ni menos; HI por cada posición recursiva (sobre las subestructuras, no sobre el nodo; E2); TI con la variable sustituida en AMBOS lados.
 4. [ ] **Notación**: HI `¡ ! `, TI `¿ ?`, lemas `¿ ?`; nombres de variables iguales al planteo (E3).
@@ -222,7 +219,8 @@ Revisar en este orden y señalar UN ítem fallado a la vez (pistas graduales):
 7. [ ] **Lemas**: enunciados con argumentos (no extensionalidad), por inducción o por casos exhaustivos y disjuntos (planteados primero); un lema por cada igualdad intermedia con función sin constructor visible; ningún lema falso; no usar propiedades no vistas (conmutatividad de `++`, etc.) sin enunciarlas/citarlas.
 8. [ ] **Si hay `if`/`case`/guardas**: análisis de casos sobre la condición, no "evaluar".
 9. [ ] **Cierre**: cada caso termina exactamente en la expresión objetivo (o LI y LD convergen), cada caso cerrado con `VALE ESTE CASO`, demo con `La propiedad vale.`; ningún caso vacío/inconcluso (E5). Un caso inductivo que no usa HI: sospechar.
-10. [ ] **Criterio de nota**: estructura correcta (extensionalidad, casos, HI/TI) vale aunque falle un paso; un paso con propiedad inventada o HI mal planteada pesa más que un typo de variable.
+10. [ ] **Criterio de nota** (3 parciales corregidos de 2026-c2, `06-criterio-de-correccion.md`): la demo se puntúa en 4 casilleros: planteo, caso base, casos inductivos y lema. Sin el lema que pedía la demo, el casillero quedó en `—` aunque había otro lema. Una justificación mal o faltante en el caso base: B-. Un paso falso en un inductivo: casillero de inductivos en R.
+11. [ ] **Propiedades nombradas**: `(*n) g = g * n` es sección de operadores (no beta); de ahí a `n * g` es conmutatividad; nombrar distributiva/asociatividad. Al meter `h` adentro de un `if`: decir que `h` es estricta (o que la condición no es ⊥), o hacer casos.
 
 ## 4. Diagnóstico de nivel (según el repo)
 

@@ -65,7 +65,12 @@ simp'       = foldCuenta Nada Item juntar Escala
 
 ### LEMA-JUNTAR: `¿ eval (juntar x y) = eval x + eval y ?` (para todo x, y)
 
-Análisis por casos, tomando las ecuaciones de `juntar` en orden.
+```
+LEMA-JUNTAR: ¿ para todo x. para todo y. eval (juntar x y) = eval x + eval y ?
+DEM:
+Sean x :: Cuenta, y :: Cuenta.
+Por análisis de casos sobre x e y, siguiendo las ecuaciones de juntar en orden.
+```
 ```
 caso1) x = Nada
   LI: eval (juntar Nada y) = eval y            -- juntar.1
@@ -87,7 +92,16 @@ Rúbrica del lema: 8 pts (enunciado 2, tres casos 6).
 
 ### 4a) `¿ eval . simp = eval ?`
 
-Por extensionalidad, sea `c` una cuenta cualquiera: `¿ (eval . simp) c = eval c ?`, y por def (.) `¿ eval (simp c) = eval c ?`. Inducción estructural sobre `c`.
+```
+PROP: ¿ eval . simp = eval ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo c. (eval . simp) c = eval c ?
+Por def. de (.), es equivalente decir
+    ¿ para todo c. eval (simp c) = eval c ?
+Sea c :: Cuenta.
+Por principio de inducción estructural, sobre la estructura de c.
+```
 
 ```
 casoBase1) c = Nada
@@ -132,7 +146,17 @@ Rúbrica 4a (22 pts): extensionalidad + (.) 3, casos/HI/TI 6, casos 8 (base 1+1,
 
 ### 4b) `¿ eval = sum . items ?`
 
-Extensionalidad: `¿ eval c = sum (items c) ?`. Inducción estructural sobre `c`.
+```
+PROP: ¿ eval = sum . items ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo c. eval c = (sum . items) c ?
+Por def. de (.), es equivalente decir
+    ¿ para todo c. eval c = sum (items c) ?
+Sea c :: Cuenta.
+Por principio de inducción estructural, sobre la estructura de c.
+```
+
 ```
 casoBase1) c = Nada      TI: ¿ eval Nada = sum (items Nada) ?
 casoBase2) c = Item n    TI: ¿ eval (Item n) = sum (items (Item n)) ?

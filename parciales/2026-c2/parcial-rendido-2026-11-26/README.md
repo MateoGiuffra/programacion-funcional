@@ -6,6 +6,7 @@
 - Enunciado: NO esta en las fotos (ver `01-enunciado.md`).
 - Nota final: "(D) (desaprobado)" en rojo [?]. No hay puntaje numerico; hay una grilla roja con B / R / R- por sub-item (ver `03-correcciones-y-nota.md`).
 - Puntaje por ejercicio (lectura de la grilla [?]): Ej1 B R B R; Ej2 R B R; Ej3 B B B B B; Ej4 R- R- B R-; Ej5 R- R-.
+- `06-criterio-de-correccion.md`: qué letra dejó cada error en tres parciales corregidos (inferido).
 
 ## Lo que se ve en las fotos
 

@@ -92,7 +92,16 @@ Rúbrica: 3 pts por las cuatro primeras, 4 por `citas'` (exige `recMensaje`), 4 
 
 ### 4a) `¿ cantidadLineas = length . leer ?` (12 pts)
 
-Extensionalidad: sea `m` un mensaje cualquiera, `¿ cantidadLineas m = length (leer m) ?` (def (.)). Inducción estructural sobre `m`.
+```
+PROP: ¿ cantidadLineas = length . leer ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo m. cantidadLineas m = (length . leer) m ?
+Por def. de (.), es equivalente decir
+    ¿ para todo m. cantidadLineas m = length (leer m) ?
+Sea m :: Mensaje.
+Por principio de inducción estructural, sobre la estructura de m.
+```
 
 ```
 casoBase1) m = Eliminado   TI: ¿ cantidadLineas Eliminado = length (leer Eliminado) ?
@@ -143,7 +152,13 @@ Rúbrica 4a: extensionalidad 2, casos/HI/TI 3, cinco casos 6 (1+1+1+1+2), citar 
 
 ### 4b) `¿ leer . limpiar = leer ?` (18 pts)
 
-**LEMA-RESPONDER**: `¿ leer (responder a b) = leer a ++ leer b ?` (para todo a, b; análisis de casos, ecuaciones de `responder` en orden). (6 pts)
+**LEMA-RESPONDER** (6 pts)
+```
+LEMA-RESPONDER: ¿ para todo a. para todo b. leer (responder a b) = leer a ++ leer b ?
+DEM:
+Sean a :: Mensaje, b :: Mensaje.
+Por análisis de casos sobre a y b, siguiendo las ecuaciones de responder en orden.
+```
 ```
 caso1) a = Eliminado
   LI: leer (responder Eliminado b) = leer b            -- responder.1
@@ -162,7 +177,19 @@ caso3) a distinto de Eliminado, b distinto de Eliminado
   VALE ESTE CASO
 ```
 
-**Propiedad.** Extensionalidad: sea `m` cualquiera, `¿ leer (limpiar m) = leer m ?` (def (.)). Inducción estructural sobre `m`; se desarrollan Reenvio y Respuesta (los otros indicados).
+**Propiedad.** Se desarrollan Reenvio y Respuesta (los otros indicados).
+
+```
+PROP: ¿ leer . limpiar = leer ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo m. (leer . limpiar) m = leer m ?
+Por def. de (.), es equivalente decir
+    ¿ para todo m. leer (limpiar m) = leer m ?
+Sea m :: Mensaje.
+Por principio de inducción estructural, sobre la estructura de m.
+```
+
 ```
 casoBase1) m = Eliminado   TI: ¿ leer (limpiar Eliminado) = leer Eliminado ?     (análogo: limpiar.1)
 casoBase2) m = Texto s     TI: ¿ leer (limpiar (Texto s)) = leer (Texto s) ?     (análogo: limpiar.2)

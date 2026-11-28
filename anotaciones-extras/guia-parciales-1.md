@@ -3,9 +3,9 @@
 ## Resumen (leé solo esto si tenés apuro)
 
 **Demo en 7 líneas:**
-1. **Extensionalidad:** `f = g` pasa a `f xs = g xs`.
-2. **Desarmá `(.)`** (y `flip`, etc.) con su frase.
-3. **Inducción** sobre la variable de tipo recursivo (la que apareció en 1).
+1. **`PROP:` y `DEM:`**, y recién ahí **extensionalidad:** `f = g` pasa a `para todo xs. f xs = g xs`.
+2. **Desarmá `(.)`** (y `flip`, etc.) en ambos lados, con su frase.
+3. **`Sea ...`** para cada variable e **inducción** sobre la de tipo recursivo (la que apareció en 1).
 4. **Planteá TODOS los casos** sin desarrollar: `casoBase)`, `casoInductivo)` con `HI)` y `TI)`.
 5. **Desarrollá** cada caso con `LI)` y `LD)`, una ecuación por paso y su justificación.
 6. **HI en el paso clave:** si un inductivo cierra sin usarla, algo falla.
@@ -142,15 +142,19 @@ Tres columnas: `=`, el paso, la justificación.
 
 ### Los 7 pasos (frases en el acordeón de abajo)
 
-0. *(Opcional)* Nombrar las variables de afuera. Ver "Frases".
-1. **Extensionalidad**, y ahí aparece la variable sobre la que inducís.
-2. **Desarmar** `(.)`, `flip`, etc., uno por cada operador aplicado.
-3. **Anunciar** el tipo de demo: inducción estructural (sobre un tipo de dato) o análisis de casos (sobre valores, p. ej. si `m1` es `Eliminado` o no).
-4. **Plantear TODOS los casos** sin desarrollar, con `HI)` y `TI)` en los inductivos.
-5. **Desarrollar** cada caso con `LI)` y `LD)`; justificación `<funcion>.<n>`, `HI` o nombre de lema.
-6. **Cerrar** cada caso y la demo.
+1. **Declarar la propiedad:** `PROP: ¿ ... ?` (con sus `para todo`) y abajo `DEM:`.
+2. **Extensionalidad**, y ahí aparece la variable sobre la que inducís. Paréntesis en **ambos** lados: `(f . g) x = (h . f) x`.
+3. **Desarmar** `(.)`, `flip`, etc., uno por cada operador aplicado, en ambos lados.
+4. **Presentar las variables** (`Sea r :: Receta, n :: Int`) y **anunciar** el tipo de demo: inducción estructural (sobre un tipo de dato) o análisis de casos (sobre valores, p. ej. si `m1` es `Eliminado` o no).
+5. **Plantear TODOS los casos** sin desarrollar, con `HI)` y `TI)` en los inductivos.
+6. **Desarrollar** cada caso con `LI)` y `LD)`; justificación `<funcion>.<n>`, `HI` o nombre de lema.
+7. **Cerrar** cada caso y la demo.
 
-**Paso 0 y "¿sobre qué inducís?" (lo mismo):** en `(map f . map g) = map (f . g)` hay tres cosas: `f`, `g` y la lista. `f` y `g` no se tocan en toda la demo y se declaran con `Sea f y g funciones cualesquiera.` (si no usás el Paso 0, saltealo). La que aparece **al aplicar extensionalidad** (`xs`) es la del tipo recursivo: sobre esa abrís casos.
+**Variables y "¿sobre qué inducís?":** en `(map f . map g) = map (f . g)` hay tres cosas: `f`, `g` y la lista. `f` y `g` no se tocan en toda la demo. La que aparece **al aplicar extensionalidad** (`xs`) es la del tipo recursivo: sobre esa abrís casos. Las tres se presentan juntas en el `Sea` del paso 4.
+
+**Ojo, parámetro que cambia en la recursión** (ej. `intensidadRestante (i + p) r`): no pongas `Sea i`. Si fijás `i`, la HI solo habla de ese `i` y no la podés usar con `i + p`. Poné `Sea r :: Red.` y dejá `para todo i.` en la HI y en la TI; dentro de cada caso, `Sea i :: Ataque.`
+
+**Orden de los `para todo`:** primero los parámetros que ya venían en la propiedad y adentro la variable que agrega extensionalidad: `para todo n. para todo r.`
 
 - Un `HI)` si hay un campo recursivo; `HI1)` / `HI2)` si hay dos.
 - Análisis de casos: cada planteo lleva su condición en vez de un constructor (`c1) n = 0`, `c2) n /= 0`).
@@ -171,29 +175,29 @@ dup (Cons x r) = Cons x (Cons x (dup r)) -- dup.2
 ```
 
 ```
-¿ long . dup = (2 *) . long ?
+PROP: ¿ long . dup = (2 *) . long ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ para todo l. (long . dup) l = ((2 *) . long) l ?
+por def. de (.), en ambos lados, es equivalente decir
+    ¿ para todo l. long (dup l) = (2 *) (long l) ?
+Sea l :: Lista.
+por principio de induccion estructural, sobre la estructura de l
 
-Por principio de extensionalidad, siendo l una Lista cualquiera, quiero ver que:
-    ¿ (long . dup) l = ((2 *) . long) l ?
+casoBase) l = Vacia
+    ¿ long (dup Vacia) = (2 *) (long Vacia) ?
 
-por def. de compose, es equivalente decir:
-    ¿ long (dup l) = 2 * long l ?
-
-por principio de induccion estructural sobre la estructura de l
-
-casoBase) siendo l = Vacia
-    ¿ long (dup Vacia) = 2 * long Vacia ?
-
-casoInductivo) siendo x un Int cualquiera y r una Lista cualquiera. l = Cons x r
-    HI) ¡ long (dup r) = 2 * long r !
-    TI) ¿ long (dup (Cons x r)) = 2 * long (Cons x r) ?
+casoInductivo) l = Cons x r
+    HI) ¡ long (dup r) = (2 *) (long r) !
+    TI) ¿ long (dup (Cons x r)) = (2 *) (long (Cons x r)) ?
 
 casoBase)
     LI) long (dup Vacia)
       = long Vacia          -- dup.1
       = 0                   -- long.1
-    LD) 2 * long Vacia
-      = 2 * 0               -- long.1
+    LD) (2 *) (long Vacia)
+      = (2 *) 0             -- long.1
+      = 2 * 0               -- sección de operadores
       = 0                   -- aritm.
     Vale para este caso.
 
@@ -202,25 +206,33 @@ casoInductivo)
       = long (Cons x (Cons x (dup r)))   -- dup.2
       = 1 + long (Cons x (dup r))        -- long.2
       = 1 + (1 + long (dup r))           -- long.2
-      = 1 + (1 + 2 * long r)             -- HI
-    LD) 2 * long (Cons x r)
-      = 2 * (1 + long r)                 -- long.2
+      = 1 + (1 + (2 *) (long r))         -- HI
+      = 1 + (1 + 2 * long r)             -- sección de operadores
+    LD) (2 *) (long (Cons x r))
+      = (2 *) (1 + long r)               -- long.2
+      = 2 * (1 + long r)                 -- sección de operadores
+      = 2 * 1 + 2 * long r               -- distributiva
       = 2 + 2 * long r                   -- aritm.
-      = 1 + (1 + 2 * long r)             -- aritm.
+      = (1 + 1) + 2 * long r             -- aritm.
+      = 1 + (1 + 2 * long r)             -- asociatividad de (+)
     Vale para este caso.
 
 La propiedad vale.
 ```
 
+- `(*n) g = g * n` es **sección de operadores**, no beta reducción. Para pasar a `n * g` falta otro paso: **conmutatividad**.
+- Cuando reordenes o repartas, nombrá la propiedad (conmutatividad, asociatividad, distributiva). `aritm.` solo para hacer cuentas.
+
 ### Frases (acordeón de consulta)
 
 | Situación | Frase exacta |
 | :---- | :---- |
-| Variables de afuera (Paso 0) | `Sea <var1> y <var2> <tipo> cualquiera.` |
-| Extensionalidad | `Por principio de extensionalidad, siendo <var> un/a <TIPO> cualquiera, quiero ver que:` |
-| Desarmar `(.)` | `por def. de compose, es equivalente decir:` |
+| Declarar la propiedad | `PROP: ¿ para todo <params>. <propiedad> ?` y abajo `DEM:` |
+| Extensionalidad | `Por principio de extensionalidad, es equivalente decir` + `¿ para todo <params>. para todo <var>. (<izq>) <var> = (<der>) <var> ?` |
+| Desarmar `(.)` | `por def. de (.), en ambos lados, es equivalente decir` |
+| Presentar variables | `Sea <var> :: <Tipo>, <param> :: <Tipo>.` |
 | Desarmar `flip` | `por def. de flip, es equivalente decir:` (o como justificación: `flip`) |
-| Inducción | `por principio de induccion estructural sobre la estructura de <var>` |
+| Inducción | `por principio de induccion estructural, sobre la estructura de <var>` |
 | Análisis de casos | `por analisis de casos sobre <var1>, <var2>, ...` |
 | Caso base / inductivo | `casoBase<N>) siendo <parámetros> cualquiera. <var> = <Constructor>` (igual con `casoInductivo<N>)`) |
 | Hipótesis / tesis | `HI<n>) ¡ <propiedad> !` / `TI) ¿ <propiedad> ?` |
@@ -242,7 +254,7 @@ La propiedad vale.
 
 ### Demo por casos (no estructural)
 
-Probar `leer (responder m1 m2) = leer m1 ++ leer m2` (`generados/003-mensajeria-parcial.hs:26-29`):
+Probar `leer (responder m1 m2) = leer m1 ++ leer m2` (`generados/003-mensajeria-parcial.hs:26-29`). Como no hay igualdad de funciones, no hace falta extensionalidad:
 
 ```haskell
 responder Eliminado r = r              -- responder.1
@@ -251,6 +263,11 @@ responder o r         = Respuesta o r  -- responder.3
 ```
 
 ```
+PROP: ¿ para todo m1. para todo m2. leer (responder m1 m2) = leer m1 ++ leer m2 ?
+DEM:
+Sean m1 :: Mensaje, m2 :: Mensaje.
+por analisis de casos sobre m1, m2
+
 c1) m1 = Eliminado
 c2) m1 /= Eliminado, m2 = Eliminado
 c3) m1 /= Eliminado, m2 /= Eliminado

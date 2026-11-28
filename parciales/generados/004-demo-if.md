@@ -64,9 +64,14 @@ Por extensionalidad e inducción estructural, con casos, HI/TI y justificando ca
 Plantilla (completar):
 
 ```
-Sea ... cualquiera.
-
-Por principio de extensionalidad, ...
+PROP: ¿ ... ?
+DEM:
+Por principio de extensionalidad, es equivalente decir
+    ¿ ... ?
+Por def. de (.), es equivalente decir
+    ¿ ... ?
+Sea ... :: ..., ... :: ...
+Por principio de inducción estructural, sobre la estructura de ...
 
 casoBase) ...
     ¿ ... ?
