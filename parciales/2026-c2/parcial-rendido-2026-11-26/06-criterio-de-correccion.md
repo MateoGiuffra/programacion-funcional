@@ -6,6 +6,7 @@ Sale de tres resoluciones corregidas del mismo parcial: **A** (la propia), **B**
 
 - El profe no pone puntos: pone **una letra por inciso** en una grilla. No se puede decir "este error vale N puntos".
 - Las tres están **desaprobadas**, así que **no se puede saber qué hace falta para aprobar**.
+- De una cuarta resolución (**D**) solo se vio la hoja del planteo; su letra (`B`) la dio el usuario. No entra en las grillas.
 - Son solo 3, y muchas celdas tienen varios errores juntos. Solo las celdas con un error principal sirven para comparar.
 - La letra a mano deja dudas: `[?]`. El orden de la escala es deducido.
 
@@ -81,6 +82,7 @@ Esta lectura se hizo ampliando las grillas y reemplaza la de `03-correcciones-y-
 | Planteo | Marca roja sobre el orden de los `para todo` (C) | R+ |
 | Planteo | "Falta paréntesis" y tipos en los `para todo` de la extensionalidad: "El ppio de ext. no lo pondría acá" (B) | R |
 | Planteo | Falta la TI de `Montaje`, falta `para todo n`, `?` sin cerrar, tipo de `r` en la extensionalidad ("siendo r una Receta cualquiera"), sin `Sea` (A) | R- |
+| Planteo | Completo y en orden, sin `PROP:` ni `DEM:`. Tipos solo en el `Sea`, en palabras: "sea n un número cualquiera y r' una Receta completamente definida". Nota roja junto a `(*n) (pesoTotal r)`: "Podrías desplegar (*n)" [?] (D) | B |
 | Inductivos | Cadena correcta, con detalles en lemas (C) | B-- |
 | Inductivos | Falta el paso con el lema; `Mezcla` no tiene lado derecho (B) | R- |
 | Inductivos | `pesoTotal.2` usado como suma; falta la TI de `Montaje` (A) | R- |

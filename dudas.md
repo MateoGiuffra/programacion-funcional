@@ -32,6 +32,8 @@ Por sección de operadores, es equivalente decir
 ```
 ````
 
+**Pista (no es respuesta):** en otra resolución, el profe anotó "Podrías desplegar (*n)" [?] junto a `(*n) (pesoTotal r)`. Desplegarlo parece bien visto; falta saber cómo justificarlo.
+
 **Respuesta:** —
 
 ### 2. Conmutatividad en el planteo · `pendiente`

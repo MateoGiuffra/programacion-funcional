@@ -30,11 +30,12 @@ Evalúa. No enseña ni resuelve, salvo que el usuario lo pida después.
      Por principio de inducción estructural, sobre la estructura de r.
      ```
      Marcar cada falta:
-     - `PROP:` y `DEM:`. Cada `¿` cierra con `?`.
+     - La propiedad escrita al principio, con `¿ ?`. Cada `¿` cierra con `?`. Que falten las etiquetas `PROP:` y `DEM:` **no baja** (D sacó `B` sin ellas).
      - Los `para todo` de la PROP siguen en **todas** las líneas, en el mismo orden (`n` antes de `r`).
      - Paréntesis en ambos lados al agregar `r`. `(.)` desarmado en ambos lados.
      - **Tipos solo en el `Sea`.** Nunca en los `para todo` ni en la línea de extensionalidad (`siendo r una Receta cualquiera`, `para todo r :: Receta`): marca "No lo pondría acá".
-     - El `Sea` declara **todas** las variables con su tipo (`r` y `n`), y va justo antes del principio de inducción. Excepción: ver "HI y parámetros".
+     - El `Sea` declara **todas** las variables con su tipo (`r` y `n`), y va justo antes del principio de inducción. En palabras también vale: "sea n un número cualquiera y r una Receta completamente definida" (D, `B`). Excepción: ver "HI y parámetros".
+     - Dejar `(*n) (pesoTotal r)` sin desplegar no baja, pero el profe sugirió desplegarlo en el planteo: "Podrías desplegar (*n)" [?] (D).
      - Todos los casos con HI y TI.
    - **Caso base:** cada paso justificado y con la propiedad nombrada.
    - **Casos inductivos:** cada `=` es verdadero y usa lo que dice; HI literal; LI y LD cerrados. Respetar qué casos pide solo plantear.

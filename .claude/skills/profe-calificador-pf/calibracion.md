@@ -9,6 +9,7 @@
 | Fuente | Resoluciones | Resultado |
 |---|---|---|
 | 2026-c2, Recetas | 3 | las 3 desaprobadas. Detalle: `parciales/2026-c2/parcial-rendido-2026-11-26/06-criterio-de-correccion.md` |
+| 2026-c2, Recetas | 1 más (D), solo la hoja del planteo | planteo `B` (letra dada por el usuario); resultado desconocido |
 | Cuatrimestre anterior, Incidente en el Núcleo | la del usuario | desaprobado |
 | Cuatrimestre anterior, Incidente en el Núcleo | otra | **aprobado con 6** |
 
