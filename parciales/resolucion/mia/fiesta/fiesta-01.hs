@@ -66,28 +66,94 @@ remixar ft (Bis fg f)    = Bis fg (remixar ft f)
 remixar ft (Tanda f1 f2) = Tanda (remixar ft f1) (remixar ft f2)
 
 -- d
-minutoDeInicio :: Titulo -> Fiesta -> Maybe Minutos
-minutoDeInicio t f = mDI t (Nothing, 0) f
+primerTemaDe :: Genero -> Fiesta -> Maybe Titulo
+primerTemaDe gr (Tema n g m)  = if gr == g
+                                    then Just n
+                                    else Nothing
+primerTemaDe gr (Brindis m)   = Nothing
+primerTemaDe gr (Bis fg f)    = primerTemaDe gr f
+primerTemaDe gr (Tanda f1 f2) = case primerTemaDe gr f1 of
+                                    Nothing -> primerTemaDe gr f2
+                                    mt -> mt
+-- e
+grabar :: Fiesta -> Fiesta
+grabar (Tema n g m)  = Tema n g m
+grabar (Brindis m)   = Brindis m                        
+grabar (Bis fg f)    = if fg (generos f)
+                            then Tanda (grabar f) (grabar f)
+                            else grabar f
+grabar (Tanda f1 f2) = Tanda (grabar f1) (grabar f2)
 
-               -- minuto de inicio
-                              -- suma de minutos
-mDI :: Titulo -> (Maybe Minutos, Minutos) -> Fiesta -> (Maybe Minutos, Minutos)
-mDI t (mA, ms) (Tema n g m)  = if t == n
-                                then (Just ms, ms)
-                                else (Nothing, ms ++ m)
-mDI t (mA, ms) (Brindis m)   = (Nothing, ms + m)
-mDI t (mA, ms) (Bis fg f)    = if fg (generos f)
-                                then let (mA', ms') = mDI t (mA, ms) f in
-                                        (combineM (+) mA mA', ms + ms')
-                                else mDI t (mA, ms) f
-mDI t (mA, ms) (Tanda f1 f2) = case mDI t (mA, ms) f1 of
-                                    (Nothing, ms') -> mDI t (mA, ms + ms') f2
-                                    a -> a
+-- ej 3 esquemas
 
+foldFiesta :: (Titulo -> Genero -> Minutos -> b) -> (Minutos -> b) -> (([Genero] -> Bool) -> b -> b) -> (b -> b -> b) -> Fiesta -> b
+foldFiesta tm br bi td (Tema n g m)  = tm n g m
+foldFiesta tm br bi td (Brindis m)   = br m                        
+foldFiesta tm br bi td (Bis fg f)    = bi fg (foldFiesta tm br bi td f)
+foldFiesta tm br bi td (Tanda f1 f2) = td (foldFiesta tm br bi td f1) (foldFiesta tm br bi td f2)
 
-combineM :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
-combineM f (Just x) (Just y) = Just (f x y)
-combineM _ _        _        = Nothing
--- combineM (+) (Just 1) (Just 2) = Just 3
--- combineM (+) (Just 1) Nothing  = Nothing
+recFiesta  :: (Titulo -> Genero -> Minutos -> b) -> (Minutos -> b) -> (([Genero] -> Bool) -> Fiesta -> b -> b) -> (Fiesta -> b -> Fiesta -> b -> b) -> Fiesta -> b
+recFiesta  tm br bi td (Tema n g m)  = tm n g m
+recFiesta  tm br bi td (Brindis m)   = br m                        
+recFiesta  tm br bi td (Bis fg f)    = bi fg f (recFiesta  tm br bi td f)
+recFiesta  tm br bi td (Tanda f1 f2) = td f1 (recFiesta  tm br bi td f1) f2 (recFiesta  tm br bi td f2)
 
+-- ej 4
+duracion' = recFiesta (\n g m -> m) id (\fg f rs ->  if fg (generos f) (\f1 rs1 f2 rs2 -> rs1 + rs2)
+                                                        then rs * 2
+                                                        else rs)
+
+temasQueSuenan' = recFiesta (\n g m -> [n])
+                            (const [])
+                            (\fg f rs ->  if fg (generos f) 
+                                            then rs ++ rs
+                                            else rs)
+                            (\f1 rs1 f2 rs2 -> rs1 ++ rs2)
+
+remixar' = flip (foldRec (\n g m ft -> Tema (ft n g m))
+                        (\m ft -> Brindis m)
+                        (\fg rs ft -> Bis fg (rs ft))
+                        (\rs1 rs2 ft -> Tanda (rs1 ft) (rs2 ft)))
+
+primerTemaDe' = flip (foldRec (\n g m gr -> if gr == g then Just n else Nothing)
+                        (\m gr -> Nothing)
+                        (\fg rs gr -> rs gr)
+                        (\rs1 rs2 gr -> case rs1 gr of
+                                            Nothing -> rs2 gr
+                                            mt      -> mt ))
+
+grabar' = recFiesta Tema
+                    Brindis
+                    (\fg f rs ->  if fg (generos f) 
+                                    then Tanda rs ++ rs
+                                    else rs)
+                    (\f1 rs1 f2 rs2 -> Tanda rs1 rs2)
+
+-- ej 5
+vecesQueSuena :: Fiesta -> [(Titulo, Int)]
+vecesQueSuena = vQS . (recFiesta  (\n g m -> [(n, 1)])
+                                  (const [])  
+                                  (\fg f rs -> if fg (generos f)
+                                                then rs ++ rs
+                                                else rs)
+                                  (\f1 rs1 f2 rs2 -> rs1 ++ rs2))
+
+vQS :: [(Titulo, Int)] -> [(Titulo, Int)]
+vQS xs = let ordAlf = sortBy (\(n1,_) (n2,_) -> compare n n2) xs
+             group  = groupBy (\(n1,_) (n2,_) -> n == n2) ordAlf in
+                sumYComprimirL group
+
+sumYComprimirL :: [[(Titulo, Int)]] -> [(Titulo, Int)]
+sumYComprimirL = foldr (\xs rs -> (comprimir xs) : rs) []
+
+comprimir :: [(Titulo, Int)] -> (Titulo, Int)
+comprimir = foldr1 (\(n, i) rs -> let (n', i') = rs in (n', i' + i))
+
+temaDeLaNoche :: Fiesta -> Maybe Titulo
+temaDeLaNoche f = let me = masEscuchado (vecesQueSuena f) in
+                        if null me then Nothing else Just (fst me)
+
+masEscuchado :: [(Titulo, Int)] -> (Titulo, Int)
+masEscuchado = foldr1 (\(n, g) rs -> if g > snd rs
+                                        then (n, g)
+                                        else masEscuchado rs)
