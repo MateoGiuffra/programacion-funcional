@@ -33,7 +33,7 @@ escalarPorciones k (Montaje r1 r2 r3) = Montaje (escalarPorciones k r1) (escalar
 
 -- c
 ingredientesDelNivel :: Int -> Receta -> [Nombre]
-ingredientesDelNivel l (Ingrediente n g ss) = if l == o then [n] else []
+ingredientesDelNivel l (Ingrediente n g ss) = if l == 0 then [n] else []
 ingredientesDelNivel l (Sustituto f r1 r2) = esCeroEn l ((ingredientesDelNivel (l - 1) r1) ++ (ingredientesDelNivel (l - 1) r2))
 ingredientesDelNivel l (Mezcla r1 r2) = esCeroEn l ((ingredientesDelNivel (l - 1) r1) ++ (ingredientesDelNivel (l - 1) r2))
 ingredientesDelNivel l (Montaje r1 r2 r3) = esCeroEn l ((ingredientesDelNivel (l - 1) r1) ++ (ingredientesDelNivel (l - 1) r2) ++ (ingredientesDelNivel (l - 1) r3))
@@ -176,7 +176,7 @@ escalarPorciones = flip (foldRec (\n g ss k -> Ingrediente n (g * k) ss)
                                  (\rs1 rs2 k -> Mezcla (rs1 k) (rs2 k))
                                  (\rs1 rs2 rs3 k -> Montaje (rs1 k) (rs2 k) (rs3 k)))
 
-ingredientesDelNivel = flip (foldRec (\n g ss l -> esCeroEn l ss)
+ingredientesDelNivel = flip (foldRec (\n g ss l -> if l == 0 then [n] else [])
                                      (\f rs1 rs2 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)))
                                      (\rs1 rs2 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)))
                                      (\rs1 rs2 rs3 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)) ++ esCeroEn l (rs3 (l-1))))
@@ -201,7 +201,7 @@ juntarLDC xs = comprimirL (groupBy (\(n1, g1) (n2, g2) -> n1 == n2)
                             ((sortBy (\(n1, g1) (n2, g2) -> compare n1 n2)) xs))
 
 comprimirL :: [[(Nombre, Gramos)]] -> [(Nombre, Gramos)]
-comprimirL = foldr (\xs rs -> (comprimir xs) ++ rs) []
+comprimirL = foldr (\xs rs -> (comprimir xs) : rs) []
 
 comprimir :: [(Nombre, Gramos)] -> (Nombre, Gramos)
 comprimir = foldr1 (\(n, g) rs -> let (n',g') = rs in (n', g' + g))
