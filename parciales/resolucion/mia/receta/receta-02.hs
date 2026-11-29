@@ -208,6 +208,6 @@ sumarGramos (n, g) xs = foldr (\(n', g') rs -> if n == n'
 -- b           
 alcanzaLaDespensa :: [(Nombre, Gramos)] -> Receta -> Bool
 alcanzaLaDespensa xs r = let ys = listaDeCompras r in
-                            all (\(n, g) -> case lookup n ys of
-                                                Just v ->  g >= v 
-                                                Nothing -> False) xs
+                            all (\(n, g) -> case lookup n xs of
+                                                Just v ->  v >= g 
+                                                Nothing -> False) ys
