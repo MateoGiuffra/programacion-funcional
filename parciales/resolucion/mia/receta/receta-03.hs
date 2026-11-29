@@ -39,8 +39,8 @@ ingredientesDelNivel l (Mezcla r1 r2) = esCeroEn l ((ingredientesDelNivel (l - 1
 ingredientesDelNivel l (Montaje r1 r2 r3) = esCeroEn l ((ingredientesDelNivel (l - 1) r1) ++ (ingredientesDelNivel (l - 1) r2) ++ (ingredientesDelNivel (l - 1) r3))
 
 esCeroEn :: Int -> [Nombre] -> [Nombre] 
-esCeroEn 0 xs = xs
-esCeroEn _ _  = []
+esCeroEn 0 xs = []
+esCeroEn _ xs = xs
 
 -- d
 preMezclar :: Receta -> Receta
@@ -70,13 +70,13 @@ Por ppio de extensionalidad sobre r, quiero demostrar que:
 Por def de (.), es equivalente decir que:
 ¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
 Por seccion de operadores, es equivalente decir que:
-¿ para todo r. pesoTotal (escalarPorciones n r) = (pesoTotal r) * n  ?
+¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (pesoTotal r) * n  ?
 Por conmutatividad, es equivalente decir que:
-¿ para todo r. pesoTotal (escalarPorciones n r) = n * (pesoTotal r) ?
+¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = n * (pesoTotal r) ?
 Sea r :: Receta, n :: Int, por ppio de induccion estructural sobre la estructura de r:
 
 CB)  r = Ingrediente n g ss
-    ¿pesoTotal (escalarPorciones n (Ingrediente no g ss) = n * (pesoTotal (Ingrediente no g ss)?
+    ¿pesoTotal (escalarPorciones n (Ingrediente no g ss)) = n * (pesoTotal (Ingrediente no g ss))?
 
 CI1) r = Sustituto fs r1 r2
     HI1) ¡pesoTotal (escalarPorciones n r1) = n * (pesoTotal r1)!
@@ -194,20 +194,18 @@ listaDeCompras :: Receta -> [(Nombre, Gramos)]
 listaDeCompras = juntarLDC (foldRec (\n g ss -> [(n, g)])
                          (\f rs1 rs2 -> rs1 ++ rs2)
                          ++
-                         (\rs1 rs2 rs3 -> rs1 ++ (rs2 ++ rs3)))
+                         (\rs1 rs2 rs3 -> rs1 ++ rs2 ++ rs3))
  
 juntarLDC :: [(Nombre, Gramos)] -> [(Nombre, Gramos)]
-juntarLDC xs = 
+juntarLDC xs = comprimirL (groupBy (\(n1, g1) (n2, g2) -> n1 == n2) 
+                            ((sortBy (\(n1, g1) (n2, g2) -> compare n1 n2)) xs))
 
-mr :: [(Nombre, Gramos)] -> [(Nombre, Gramos)] -> [(Nombre, Gramos)]
-mr xs ys = foldr (\x rs -> case lookup (fst x) ys of
-                                    Just v -> sumarGramos x rs
-                                    Nothing -> sortBy (\(n, _) (n', _) -> compare n n') (x : rs)) [] xs
+comprimirL :: [[(Nombre, Gramos)]] -> [(Nombre, Gramos)]
+comprimirL = foldr (\xs rs -> (comprimir xs) ++ rs) []
 
-sumarGramos :: (Nombre, Gramos) -> [(Nombre, Gramos)] -> [(Nombre, Gramos)]
-sumarGramos (n, g) xs = foldr (\(n', g') rs -> if n == n'
-                                                  then (n', g' + g) : rs
-                                                  else (n', g') : rs) [(n, g)] xs
+comprimir :: [(Nombre, Gramos)] -> (Nombre, Gramos)
+comprimir = foldr1 (\(n, g) rs -> let (n',g') = rs in (n', g' + g))
+
 -- b           
 alcanzaLaDespensa :: [(Nombre, Gramos)] -> Receta -> Bool
 alcanzaLaDespensa xs r = all (\(n, g) -> case lookup n xs of
