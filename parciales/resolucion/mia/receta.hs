@@ -65,13 +65,13 @@ resolverSustitutos (Montaje r1 r2 r3) = Montaje (resolverSustitutos r1) (resolve
 -- 2 DEMO
 -- planteo
 prop: ¿ para todo n. pesoTotal . escalarPorciones n = (*n) . pesoTotal ?
-Por ppio de extensionalidad sobre r, siendo r :: Receta cualquiera, quiero ver que:
-¿ para todo r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
+Por ppio de extensionalidad sobre r, quiero demostrar que:
+¿ para todo n. para todo r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
 Por def de (.), es equivalente decir que:
-¿ para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
+¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
 Por conmutatividad del (*), es equivalente decir que:
 ¿ para todo r. pesoTotal (escalarPorciones n r) = n * (pesoTotal r) ?
-Sea r :: Recete, por ppio de induccion estructural sobre la estructura de r:
+Sea r :: Receta, n :: Int, por ppio de induccion estructural sobre la estructura de r:
 
 CB)  r = Ingrediente n g ss
     ¿pesoTotal (escalarPorciones n (Ingrediente no g ss) = n * (pesoTotal (Ingrediente no g ss)?

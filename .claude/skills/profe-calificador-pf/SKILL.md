@@ -30,11 +30,11 @@ Evalúa. No enseña ni resuelve, salvo que el usuario lo pida después.
      Por principio de inducción estructural, sobre la estructura de r.
      ```
      Marcar cada falta:
-     - La propiedad escrita al principio, con `¿ ?`. Cada `¿` cierra con `?`. Que falten las etiquetas `PROP:` y `DEM:` **no baja** (D sacó `B` sin ellas).
+     - La propiedad escrita al principio, con `¿ ?`. Cada `¿` cierra con `?`. Que falten las etiquetas `PROP:` y `DEM:` no es grave: D no las puso y sacó `B=` en el planteo.
      - Los `para todo` de la PROP siguen en **todas** las líneas, en el mismo orden (`n` antes de `r`).
      - Paréntesis en ambos lados al agregar `r`. `(.)` desarmado en ambos lados.
      - **Tipos solo en el `Sea`.** Nunca en los `para todo` ni en la línea de extensionalidad (`siendo r una Receta cualquiera`, `para todo r :: Receta`): marca "No lo pondría acá".
-     - El `Sea` declara **todas** las variables con su tipo (`r` y `n`), y va justo antes del principio de inducción. En palabras también vale: "sea n un número cualquiera y r una Receta completamente definida" (D, `B`). Excepción: ver "HI y parámetros".
+     - El `Sea` declara **todas** las variables con su tipo (`r` y `n`), y va justo antes del principio de inducción. En palabras también vale: "sea n un número cualquiera y r una Receta completamente definida" (D, `B=`). Excepción: ver "HI y parámetros".
      - Dejar `(*n) (pesoTotal r)` sin desplegar no baja, pero el profe sugirió desplegarlo en el planteo: "Podrías desplegar (*n)" [?] (D).
      - Todos los casos con HI y TI.
    - **Caso base:** cada paso justificado y con la propiedad nombrada.
@@ -46,7 +46,7 @@ Evalúa. No enseña ni resuelve, salvo que el usuario lo pida después.
 Solo al corregir resoluciones del usuario. Carpeta: `parciales/resolucion/mia/grillas/`.
 
 1. `<parcial>-intento-NN.md`: uno nuevo por corrección; **no pisar** los anteriores. `NN` = último + 1. Contiene fecha, archivo corregido, grilla de ese intento, `## Marcas` (tabla Casillero / Letra / Marca / Evidencia) y `## Lo que más baja`.
-2. `<parcial>-progreso.md`: **sumar una fila** a la grilla, sin cambiar las anteriores, y una columna a la tabla de totales (zona B y `—`). Si el parcial ya fue rendido, la primera fila es `Rendido`, con las letras del profe.
+2. `<parcial>-progreso.md`: **sumar una fila** a la grilla, sin cambiar las anteriores, y una columna a la tabla de totales (zona B y `—`). Arriba van las filas de referencia: `Aprobado (N)` si hay una grilla aprobada del mismo parcial (sin nombre de la persona), y `Rendido`, con las letras del profe.
 
 **Formato parcial:** horizontal, en bloque de código, con `║` entre ejercicios y `│` entre incisos. No usar tabla markdown para la grilla. Generarla con [grilla.py](grilla.py), no a mano: armar el JSON en el scratchpad (formato en el script), correr `python grilla.py datos.json` y pegar la salida entre ```` ``` ````.
 

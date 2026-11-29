@@ -9,7 +9,7 @@
 | Fuente | Resoluciones | Resultado |
 |---|---|---|
 | 2026-c2, Recetas | 3 | las 3 desaprobadas. Detalle: `parciales/2026-c2/parcial-rendido-2026-11-26/06-criterio-de-correccion.md` |
-| 2026-c2, Recetas | 1 más (D), solo la hoja del planteo | planteo `B` (letra dada por el usuario); resultado desconocido |
+| 2026-c2, Recetas | D (otra persona) | **aprobado con 8**, 18 de 20 en zona B. Grilla en el mismo archivo |
 | Cuatrimestre anterior, Incidente en el Núcleo | la del usuario | desaprobado |
 | Cuatrimestre anterior, Incidente en el Núcleo | otra | **aprobado con 6** |
 
@@ -57,9 +57,23 @@ Del aprobado no hay fotos del planteo, el caso base ni el 1c: esas letras salen 
 
 ## Aprobado o desaprobado
 
-Hay **un solo aprobado**. No alcanza para una regla.
+Hay **dos aprobados**: Recetas D (8) e Incidente (6). Todavía no alcanza para una regla.
 
-Lo que tiene el aprobado:
+**Recetas (mismo parcial, mismo criterio):**
+
+| | Zona B (de 20) | En `—` | Resultado |
+|---|---|---|---|
+| D | 18 | 0 | aprobado con 8 |
+| A, B, C | 9 a 10 | 1 a 2 | desaprobados |
+
+Entre 10 y 18 no hay datos: no se sabe dónde está el corte.
+
+**Comparar por casillero contra D (Recetas):**
+- Igual o mejor que D en **cada** casillero: "muy probable que apruebe; D sacó 8 con esa grilla".
+- Igual o peor que A, B o C en cada casillero: "muy probable que no".
+- En otro caso: decir en qué casilleros está por debajo de D, sin dar resultado.
+
+Lo que tiene el aprobado de Incidente:
 - los 4 casilleros de la demo con letra, aunque dos estaban en la zona R;
 - ningún `—` en los ej. 1, 2 y 3;
 - el ej. 3 casi perfecto;

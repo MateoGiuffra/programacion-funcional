@@ -5,8 +5,8 @@ Sale de tres resoluciones corregidas del mismo parcial: **A** (la propia), **B**
 ## Límites
 
 - El profe no pone puntos: pone **una letra por inciso** en una grilla. No se puede decir "este error vale N puntos".
-- Las tres están **desaprobadas**, así que **no se puede saber qué hace falta para aprobar**.
-- De una cuarta resolución (**D**) solo se vio la hoja del planteo; su letra (`B`) la dio el usuario. No entra en las grillas.
+- A, B y C están **desaprobadas**; D, **aprobada con 8**. Con un solo aprobado no se sabe el mínimo para aprobar.
+- **D** es una cuarta resolución, **aprobada con 8**. Se vio la grilla y la hoja del planteo.
 - Son solo 3, y muchas celdas tienen varios errores juntos. Solo las celdas con un error principal sirven para comparar.
 - La letra a mano deja dudas: `[?]`. El orden de la escala es deducido.
 
@@ -14,31 +14,33 @@ Sale de tres resoluciones corregidas del mismo parcial: **A** (la propia), **B**
 
 ## Grillas
 
-| Casillero | A | B | C |
-|---|---|---|---|
-| 1a | B | R | B |
-| 1b | B | R- | B |
-| 1c | R- | B | R-- |
-| 1d | B- | R- | R- |
-| 1e | R- | B- [?] | R-- |
-| 2 · planteo | R- | R | R+ |
-| 2 · caso base | B- | B- | B |
-| 2 · casos inductivos | R- [?] | R- | B-- |
-| 2 · lema | — | — | R+ |
-| 3 · estructural, tipo | B | B | B |
-| 3 · estructural, definición | B | B- | B |
-| 3 · primitiva, tipo | B- | R | B |
-| 3 · primitiva, definición | B | B | B- |
-| 4a | B | B- [?] | B- |
-| 4b | R-- | B | B |
-| 4c | R-- | B | R-- |
-| 4d | B | R+ | R- |
-| 4e | R- [?] | R | R-- |
-| 5a | R- | R- [?] | — |
-| 5b | R- | — | — |
-| **Resultado** | Desaprobado | Desaprobado | Desaprobado |
+| Casillero | A | B | C | D |
+|---|---|---|---|---|
+| 1a | B | R | B | B |
+| 1b | B | R- | B | B |
+| 1c | R- | B | R-- | B |
+| 1d | B- | R- | R- | B |
+| 1e | R- | B- [?] | R-- | B |
+| 2 · planteo | R- | R | R+ | B= |
+| 2 · caso base | B- | B- | B | B |
+| 2 · casos inductivos | R- [?] | R- | B-- | B |
+| 2 · lema | — | — | R+ | R+ [?] |
+| 3 · estructural, tipo | B | B | B | B |
+| 3 · estructural, definición | B | B- | B | B |
+| 3 · primitiva, tipo | B- | R | B | B |
+| 3 · primitiva, definición | B | B | B- | B |
+| 4a | B | B- [?] | B- | B- |
+| 4b | R-- | B | B | B |
+| 4c | R-- | B | R-- | B- |
+| 4d | B | R+ | R- | B |
+| 4e | R- [?] | R | R-- | B= [?] |
+| 5a | R- | R- [?] | — | B= |
+| 5b | R- | — | — | R= [?] |
+| **Resultado** | Desaprobado | Desaprobado | Desaprobado | **Aprobado (8)** |
 
-Con cerca de la mitad de las celdas en la zona B (A: 10, B: 9, C: 10, de 20) el resultado fue desaprobado.
+Con cerca de la mitad de las celdas en la zona B (A: 10, B: 9, C: 10, de 20) el resultado fue desaprobado. D tuvo 18 de 20 en la zona B, ningún `—`, y aprobó con 8. Entre 10 y 18 no hay datos: no se sabe dónde está el corte.
+
+D: el lema tiene una mancha después de la `R` (se lee `R+` [?]). Sobre el 8 hay una nota anterior tachada y tapada con corrector.
 
 Esta lectura se hizo ampliando las grillas y reemplaza la de `03-correcciones-y-nota.md` donde difieran.
 
@@ -82,7 +84,7 @@ Esta lectura se hizo ampliando las grillas y reemplaza la de `03-correcciones-y-
 | Planteo | Marca roja sobre el orden de los `para todo` (C) | R+ |
 | Planteo | "Falta paréntesis" y tipos en los `para todo` de la extensionalidad: "El ppio de ext. no lo pondría acá" (B) | R |
 | Planteo | Falta la TI de `Montaje`, falta `para todo n`, `?` sin cerrar, tipo de `r` en la extensionalidad ("siendo r una Receta cualquiera"), sin `Sea` (A) | R- |
-| Planteo | Completo y en orden, sin `PROP:` ni `DEM:`. Tipos solo en el `Sea`, en palabras: "sea n un número cualquiera y r' una Receta completamente definida". Nota roja junto a `(*n) (pesoTotal r)`: "Podrías desplegar (*n)" [?] (D) | B |
+| Planteo | Completo y en orden, sin `PROP:` ni `DEM:`. Tipos solo en el `Sea`, en palabras: "sea n un número cualquiera y r' una Receta completamente definida". Nota roja junto a `(*n) (pesoTotal r)`: "Podrías desplegar (*n)" [?] (D) | B= |
 | Inductivos | Cadena correcta, con detalles en lemas (C) | B-- |
 | Inductivos | Falta el paso con el lema; `Mezcla` no tiene lado derecho (B) | R- |
 | Inductivos | `pesoTotal.2` usado como suma; falta la TI de `Montaje` (A) | R- |
