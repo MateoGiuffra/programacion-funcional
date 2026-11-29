@@ -254,6 +254,24 @@ lookup ;; k ;; ((k', v):kvs) ;; = if k == k' then Just v else lookup k kvs
 [S]
 lookup' :: Eq k => k -> [(k, v)] -> Maybe v
 lookup' k = foldr (\(k', v) r -> if k == k' then Just v else r) Nothing
+## sortBy (Data.List)
+-- Ordena según cmp, que devuelve LT, EQ o GT. `sortBy compare` ordena de menor a mayor. Versión simple por inserción: la de Data.List es otra, pero da el mismo resultado.
+[C]
+sortBy :: (a -> a -> Ordering) -> [a] -> [a]
+sortBy cmp = foldr insertar []
+  where insertar x [] = [x]
+        insertar x (y:ys) = if cmp x y == GT then y : insertar x ys else x : y : ys
+## groupBy (Data.List)
+-- Parte la lista en grupos de elementos CONSECUTIVOS para los que eq da True (compara con el primero del grupo).
+[C]
+groupBy :: (a -> a -> Bool) -> [a] -> [[a]]
+groupBy ;; eq ;; [] ;; = []
+groupBy ;; eq ;; (x:xs) ;; = (x : takeWhile (eq x) xs) : groupBy eq (dropWhile (eq x) xs)
+[M] -- ojo: solo junta los que están PEGADOS. Si los iguales pueden estar separados, ordenar antes.
+[X]
+groupBy (==) [1,1,2,2,2,3] = [[1,1],[2,2,2],[3]]
+groupBy (==) [1,2,1,1]     = [[1],[2],[1,1]]      -- los 1 separados quedan en grupos distintos
+groupBy (\x y -> even x == even y) [2,4,1,3,6] = [[2,4],[1,3],[6]]
 ## unzip
 -- Separa una lista de pares en el par de listas.
 [E]

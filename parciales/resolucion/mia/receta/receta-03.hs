@@ -191,20 +191,23 @@ resolverSustitutos = recRec
 -- ej5
 -- a
 listaDeCompras :: Receta -> [(Nombre, Gramos)]
-listaDeCompras = foldRec (\n g ss -> [(n, g)])
-                         (\f rs1 rs2 -> mr rs1 rs2)
-                         mr
-                         (\rs1 rs2 rs3 -> mr rs1 (mr rs2 rs3))
+listaDeCompras = juntarLDC (foldRec (\n g ss -> [(n, g)])
+                         (\f rs1 rs2 -> rs1 ++ rs2)
+                         ++
+                         (\rs1 rs2 rs3 -> rs1 ++ (rs2 ++ rs3)))
+ 
+juntarLDC :: [(Nombre, Gramos)] -> [(Nombre, Gramos)]
+juntarLDC xs = 
 
 mr :: [(Nombre, Gramos)] -> [(Nombre, Gramos)] -> [(Nombre, Gramos)]
 mr xs ys = foldr (\x rs -> case lookup (fst x) ys of
                                     Just v -> sumarGramos x rs
-                                    Nothing -> sortBy (\(n, _) (n', _) -> compare n n') (x : rs)) ys
+                                    Nothing -> sortBy (\(n, _) (n', _) -> compare n n') (x : rs)) [] xs
 
 sumarGramos :: (Nombre, Gramos) -> [(Nombre, Gramos)] -> [(Nombre, Gramos)]
 sumarGramos (n, g) xs = foldr (\(n', g') rs -> if n == n'
                                                   then (n', g' + g) : rs
-                                                  else (n', g') : rs) [(n, g)]
+                                                  else (n', g') : rs) [(n, g)] xs
 -- b           
 alcanzaLaDespensa :: [(Nombre, Gramos)] -> Receta -> Bool
 alcanzaLaDespensa xs r = all (\(n, g) -> case lookup n xs of
