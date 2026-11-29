@@ -40,7 +40,7 @@ ingredientesDelNivel l (Montaje r1 r2 r3) = esCeroEn l ((ingredientesDelNivel (l
 
 esCeroEn :: Int -> [Nombre] -> [Nombre] 
 esCeroEn 0 xs = xs
-esCeroEn _ _ = []
+esCeroEn _ _  = []
 
 -- d
 preMezclar :: Receta -> Receta
@@ -56,7 +56,7 @@ mezclar r1 r2 = Mezcla r1 r2
 -- e
 resolverSustitutos :: Receta -> Receta
 resolverSustitutos (Ingrediente n g ss) = Ingrediente n g ss
-resolverSustitutos (Sustituto fs r1 r2) = if f (saboresDe (resolverSustitutos r1))
+resolverSustitutos (Sustituto f r1 r2) = if f (saboresDe r1)
                                             then resolverSustitutos r1
                                             else resolverSustitutos r2
 resolverSustitutos (Mezcla r1 r2) = Mezcla (resolverSustitutos r1) (resolverSustitutos r2)
@@ -69,7 +69,9 @@ Por ppio de extensionalidad sobre r, quiero demostrar que:
 ¿ para todo n. para todo r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
 Por def de (.), es equivalente decir que:
 ¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
-Por conmutatividad del (*), es equivalente decir que:
+Por seccion de operadores, es equivalente decir que:
+¿ para todo r. pesoTotal (escalarPorciones n r) = (pesoTotal r) * n  ?
+Por conmutatividad, es equivalente decir que:
 ¿ para todo r. pesoTotal (escalarPorciones n r) = n * (pesoTotal r) ?
 Sea r :: Receta, n :: Int, por ppio de induccion estructural sobre la estructura de r:
 
@@ -169,19 +171,22 @@ pesoTotal = recRec  (\_ g _ -> g)
                     (\_ rs1 _ rs2 -> rs1 + rs2)
                     (\_ rs1 _ rs2 _ rs3 -> rs1 + rs2 + rs3)
 
-escalarPorciones = flip (foldRec    (\n g ss k -> Ingrediente n (g * k) ss)
-                                    (const Sustituto)
-                                    (const Mezcla)
-                                    (const Montaje))
+escalarPorciones = flip (foldRec (\n g ss k -> Ingrediente n (g * k) ss)
+                                 (\f rs1 rs2 k -> Sustituto f (rs1 k) (rs2 k))
+                                 (\rs1 rs2 k -> Mezcla (rs1 k) (rs2 k))
+                                 (\rs1 rs2 rs3 k -> Montaje (rs1 k) (rs2 k) (rs3 k)))
 
-
-ingredientesDelNivel = flip (foldRec    (\n g ss l -> esCeroEn l ss)
-                                    (\f rs1 rs2 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs1 (l-1)))
-                                    (\rs1 rs2 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)))
-                                    (\rs1 rs2 rs3 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)) ++ esCeroEn l (rs3 (l-1))))
+ingredientesDelNivel = flip (foldRec (\n g ss l -> esCeroEn l ss)
+                                     (\f rs1 rs2 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)))
+                                     (\rs1 rs2 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)))
+                                     (\rs1 rs2 rs3 l -> esCeroEn l (rs1 (l-1)) ++ esCeroEn l (rs2 (l-1)) ++ esCeroEn l (rs3 (l-1))))
 
 preMezclar = foldRec Ingrediente Sustituto mezclar Montaje
-resolverSustitutos = foldRec Ingrediente (\f rs1 rs2 -> if f (saboresDe rs1) then rs1 else rs2) Mezcla Montaje
+resolverSustitutos = recRec 
+                        Ingrediente 
+                        (\f r1 rs1 r2 rs2 -> if f (saboresDe r1) then rs1 else rs2) 
+                        (\r1 rs1 r2 rs2 -> Mezcla rs1 rs2) 
+                        (\r1 rs1 r2 rs2 r3 rs3 -> Montaje rs1 rs2 rs3) 
 
 -- ej5
 -- a
@@ -192,21 +197,17 @@ listaDeCompras = foldRec (\n g ss -> [(n, g)])
                          (\rs1 rs2 rs3 -> mr rs1 (mr rs2 rs3))
 
 mr :: [(Nombre, Gramos)] -> [(Nombre, Gramos)] -> [(Nombre, Gramos)]
-mr xs ys = foldr ys (\x rs -> case lookup (fst x) ys
+mr xs ys = foldr (\x rs -> case lookup (fst x) ys of
                                     Just v -> sumarGramos x rs
-                                    Nothing -> sortBy (\(n, _) (n', _) -> compare n n') (x : rs))
+                                    Nothing -> sortBy (\(n, _) (n', _) -> compare n n') (x : rs)) ys
 
 sumarGramos :: (Nombre, Gramos) -> [(Nombre, Gramos)] -> [(Nombre, Gramos)]
-sumarGramos (n, g) xs = foldr [(n, g)] (\(n', g') rs -> if n == n'
-                                                            then (n', g' + g) : rs
-                                                            then (n', g') : rs)
--- b
+sumarGramos (n, g) xs = foldr (\(n', g') rs -> if n == n'
+                                                  then (n', g' + g) : rs
+                                                  else (n', g') : rs) [(n, g)]
+-- b           
 alcanzaLaDespensa :: [(Nombre, Gramos)] -> Receta -> Bool
-alcanzaLaDespensa = flip (foldRec (\n g ss xs -> case lookup n xs
-                                                    Just v ->  g >= v -- ej tengo 10 de azucar. La lista de compras pide 15 de azucar. La pregutna es: YO tengo mas o la misma cantidad que pide la lista de compras? En este caso NO lo tengo, porque 10 < 15. En el parcial me lo marcaron como que esta al reves. Para mi no lo esta. g = lo que tengo, v = lo que deberia de tener
-                                                    Nothing -> False)
-                                    (\f rs1 rs2 xs -> rs1 && rs2)
-                                    (\rs1 rs2 xs -> rs1 && rs2)
-                                    (\rs1 rs2 rs3 xs -> rs1 && rs2 && rs3))
-                        
-
+alcanzaLaDespensa xs r = let ys = listaDeCompras r in
+                            all (\(n, g) -> case lookup n ys of
+                                                Just v ->  g >= v 
+                                                Nothing -> False) xs
