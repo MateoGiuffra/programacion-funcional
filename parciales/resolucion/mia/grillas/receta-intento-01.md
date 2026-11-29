@@ -1,6 +1,6 @@
 # Recetas - Intento 1 (2026-11-28)
 
-Archivo corregido: `receta.hs`. Las líneas citadas son las de ese día.
+Archivo corregido: `receta/receta-01.hs` (antes `receta.hs`). Las líneas citadas son las de ese día.
 Letras estimadas, no oficiales. Escala: `B` > `B-` > `B--` > `R+` > `R` > `R-` > `R--` > `—`
 
 ```
@@ -34,7 +34,7 @@ Letras estimadas, no oficiales. Escala: `B` > `B-` > `B--` > `R+` > `R` > `R-` >
 | 4c | R-- | Arrastra error del 1c. Usa `rs1` dos veces (L179) | caso igual visto |
 | 4d | B | OK | caso igual visto |
 | 4e | R- | Arrastra error del 1e | caso igual visto |
-| 5a | R-- a R- | No tipa: `foldr` al revés, `case` sin `of`, dos `then` sin `else` | parecido |
+| 5a | R-- a R- | No tipa: `foldr` con los argumentos al revés (base antes que la función) y sin pasarle la lista, `case` sin `of`, dos `then` sin `else` | parecido |
 | 5b | R-- a R- | No tipa: `case` sin `of`, `rs1 && rs2` sin `xs`. Al revés. No usa `listaDeCompras` ni suma repetidos | parecido |
 
 **Zona B:** 10 de 20. **En `—`:** 1.
