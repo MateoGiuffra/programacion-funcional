@@ -21,7 +21,7 @@ Sale de tres resoluciones corregidas del mismo parcial: **A** (la propia), **B**
 | 1c | R- | B | R-- | B |
 | 1d | B- | R- | R- | B |
 | 1e | R- | B- [?] | R-- | B |
-| 2 · planteo | R- | R | R+ | B= |
+| 2 · planteo | R- | R | R+ | B-- |
 | 2 · caso base | B- | B- | B | B |
 | 2 · casos inductivos | R- [?] | R- | B-- | B |
 | 2 · lema | — | — | R+ | R+ [?] |
@@ -33,9 +33,9 @@ Sale de tres resoluciones corregidas del mismo parcial: **A** (la propia), **B**
 | 4b | R-- | B | B | B |
 | 4c | R-- | B | R-- | B- |
 | 4d | B | R+ | R- | B |
-| 4e | R- [?] | R | R-- | B= [?] |
-| 5a | R- | R- [?] | — | B= |
-| 5b | R- | — | — | R= [?] |
+| 4e | R- [?] | R | R-- | B-- [?] |
+| 5a | R- | R- [?] | — | B-- |
+| 5b | R- | — | — | R-- [?] |
 | **Resultado** | Desaprobado | Desaprobado | Desaprobado | **Aprobado (8)** |
 
 Con cerca de la mitad de las celdas en la zona B (A: 10, B: 9, C: 10, de 20) el resultado fue desaprobado. D tuvo 18 de 20 en la zona B, ningún `—`, y aprobó con 8. Entre 10 y 18 no hay datos: no se sabe dónde está el corte.
@@ -84,7 +84,7 @@ Esta lectura se hizo ampliando las grillas y reemplaza la de `03-correcciones-y-
 | Planteo | Marca roja sobre el orden de los `para todo` (C) | R+ |
 | Planteo | "Falta paréntesis" y tipos en los `para todo` de la extensionalidad: "El ppio de ext. no lo pondría acá" (B) | R |
 | Planteo | Falta la TI de `Montaje`, falta `para todo n`, `?` sin cerrar, tipo de `r` en la extensionalidad ("siendo r una Receta cualquiera"), sin `Sea` (A) | R- |
-| Planteo | Completo y en orden, sin `PROP:` ni `DEM:`. Tipos solo en el `Sea`, en palabras: "sea n un número cualquiera y r' una Receta completamente definida". Nota roja junto a `(*n) (pesoTotal r)`: "Podrías desplegar (*n)" [?] (D) | B= |
+| Planteo | Completo y en orden, sin `PROP:` ni `DEM:`. Tipos solo en el `Sea`, en palabras: "sea n un número cualquiera y r' una Receta completamente definida". Nota roja junto a `(*n) (pesoTotal r)`: "Podrías desplegar (*n)" [?] (D) | B-- |
 | Inductivos | Cadena correcta, con detalles en lemas (C) | B-- |
 | Inductivos | Falta el paso con el lema; `Mezcla` no tiene lado derecho (B) | R- |
 | Inductivos | `pesoTotal.2` usado como suma; falta la TI de `Montaje` (A) | R- |

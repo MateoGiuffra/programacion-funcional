@@ -2,7 +2,7 @@
 
 ## Escala (orden deducido)
 `B` > `B-` > `B--` > `R+` > `R` > `R-` > `R--` > `—`
-`B=` y `R=` en la grilla se leen como `B--` y `R--` [?].
+`B=` en la grilla es `B--` (confirmado por el usuario). `R=` se lee igual, como `R--`.
 
 ## Evidencia cargada
 
