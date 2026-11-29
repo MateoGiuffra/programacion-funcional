@@ -33,7 +33,7 @@ La grilla separa: planteo, caso base, casos inductivos y **lema**.
 - Declarar `PROP:` antes de empezar (confirmado por el usuario). Formato completo en la skill `profe-pf`.
 - Paréntesis en ambos lados al aplicar extensionalidad: "Falta paréntesis" en `((*n) . pesoTotal) r`.
 - `(*n) g = g * n` es **sección de operadores**, no beta reducción.
-- Una corrección dice "El ppio de ext. no lo pondría acá" [?] junto a esa línea del planteo. No se entiende qué cambio pide: preguntar.
+- Una corrección dice "El ppio de ext. no lo pondría acá" [?] junto a `¿para todo r :: Receta. para todo n :: Int. ...?`. Según el usuario: **no declarar tipos en la extensionalidad**. Los tipos van solo en `Sea r :: Receta, n :: Int.`, justo antes del principio de inducción.
 - Los 4 casos con HI (una por subreceta) y TI. Marcado "¿TI?" por dejar `Montaje` sin tesis.
 - `Montaje` se plantea (HI y TI); no se pedía desarrollarlo (confirmado por el usuario).
 

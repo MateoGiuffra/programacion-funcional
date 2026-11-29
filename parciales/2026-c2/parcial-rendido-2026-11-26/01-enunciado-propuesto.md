@@ -91,9 +91,10 @@ Definir las siguientes funciones **sin recursión explícita**. Se pueden usar l
 compare :: Ord a => a -> a -> Ordering
 sortBy  :: (a -> a -> Ordering) -> [a] -> [a]     -- Data.List
 groupBy :: (a -> a -> Bool) -> [a] -> [[a]]       -- Data.List
+lookup  :: Eq a => a -> [(a, b)] -> Maybe b      -- Prelude
 ```
 
-**a)** `listaDeCompras`, que describe cuántos gramos de cada ingrediente hacen falta para la receta, sin nombres repetidos. Letra y tipo: **[seguro]**. Los gramos de nombres repetidos se suman y el resultado está ordenado por nombre: **[seguro]**.
+**a)** `listaDeCompras`, que describe cuántos gramos de cada ingrediente hacen falta para la receta, sin nombres repetidos. Letra y tipo: **[seguro]**. Los gramos de nombres repetidos se suman y el resultado está ordenado por nombre: **[seguro]**. En un `Sustituto` no se distingue entre original y sustituto: se incluyen los ingredientes de ambas opciones, ya que no se sabe de antemano cuál se va a usar.
 
 ```haskell
 listaDeCompras :: Receta -> [(Nombre, Gramos)]

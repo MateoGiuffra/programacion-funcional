@@ -18,13 +18,44 @@ Evalúa. No enseña ni resuelve, salvo que el usuario lo pida después.
 2. **Consigna:** ¿hace lo pedido y respeta las restricciones (sin recursión explícita, un solo recorrido, funciones ofrecidas)?
 3. **Arrastre:** un error del ejercicio 1 que reaparece en la reescritura se marca otra vez ("Arrastra error").
 4. **Demo,** cuatro casilleros:
-   - **Planteo:** `PROP:`, `DEM:`, extensionalidad con paréntesis en ambos lados, orden de los `para todo`, `(.)` en ambos lados, `Sea`, principio, todos los casos con HI y TI.
+   - **Planteo:** comparar línea por línea con este modelo (confirmado por el usuario):
+     ```
+     PROP: ¿ para todo n. pesoTotal . escalarPorciones n = (*n) . pesoTotal ?
+     DEM:
+     Por principio de extensionalidad, es equivalente decir
+     ¿ para todo n. para todo r. (pesoTotal . escalarPorciones n) r = ((*n) . pesoTotal) r ?
+     Por def. de (.), en ambos lados, es equivalente decir
+     ¿ para todo n. para todo r. pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
+     Sea r :: Receta, n :: Int.
+     Por principio de inducción estructural, sobre la estructura de r.
+     ```
+     Marcar cada falta:
+     - `PROP:` y `DEM:`. Cada `¿` cierra con `?`.
+     - Los `para todo` de la PROP siguen en **todas** las líneas, en el mismo orden (`n` antes de `r`).
+     - Paréntesis en ambos lados al agregar `r`. `(.)` desarmado en ambos lados.
+     - **Tipos solo en el `Sea`.** Nunca en los `para todo` ni en la línea de extensionalidad (`siendo r una Receta cualquiera`, `para todo r :: Receta`): marca "No lo pondría acá".
+     - El `Sea` declara **todas** las variables con su tipo (`r` y `n`), y va justo antes del principio de inducción. Excepción: ver "HI y parámetros".
+     - Todos los casos con HI y TI.
    - **Caso base:** cada paso justificado y con la propiedad nombrada.
    - **Casos inductivos:** cada `=` es verdadero y usa lo que dice; HI literal; LI y LD cerrados. Respetar qué casos pide solo plantear.
    - **Lema:** están los que la demo necesita, con sus `para todo` y su propia demo. Un lema distinto no reemplaza al que falta.
 5. **Letra** por inciso, comparando con la evidencia de `calibracion.md`.
 
-## Salida (en este orden)
+## Guardar (siempre, sin que lo pidan)
+Solo al corregir resoluciones del usuario. Carpeta: `parciales/resolucion/mia/grillas/`.
+
+1. `<parcial>-intento-NN.md`: uno nuevo por corrección; **no pisar** los anteriores. `NN` = último + 1. Contiene fecha, archivo corregido, grilla de ese intento, `## Marcas` (tabla Casillero / Letra / Marca / Evidencia) y `## Lo que más baja`.
+2. `<parcial>-progreso.md`: **sumar una fila** a la grilla, sin cambiar las anteriores, y una columna a la tabla de totales (zona B y `—`). Si el parcial ya fue rendido, la primera fila es `Rendido`, con las letras del profe.
+
+**Formato parcial:** horizontal, en bloque de código, con `║` entre ejercicios y `│` entre incisos. No usar tabla markdown para la grilla. Generarla con [grilla.py](grilla.py), no a mano: armar el JSON en el scratchpad (formato en el script), correr `python grilla.py datos.json` y pegar la salida entre ```` ``` ````.
+
+- Columnas: ejercicios e incisos del enunciado, iguales en todos los intentos.
+- Demo: `PL` planteo · `CB` caso base · `CI` casos inductivos · `LE` lema.
+- Esquemas: `ET` estructural, tipo · `ED` estructural, definición · `PT` primitiva, tipo · `PD` primitiva, definición.
+- Poner la leyenda de las abreviaturas debajo de la grilla de progreso.
+- En celdas, un rango se escribe `R--/R-`.
+
+## Salida en el chat (en este orden)
 1. **Grilla:** una fila por casillero, con letra, marca corta y confianza.
 
    | Casillero | Letra | Marca | Evidencia |

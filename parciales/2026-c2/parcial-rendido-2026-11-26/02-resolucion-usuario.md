@@ -87,7 +87,7 @@ IDN n (Montaje r1 r2 r3) = esCeroE n (IDN (n-1) r1 ++
 2) Por principio de extensionalidad, siendo r una Receta cualquiera:
    ¿para todo r. (pesoTotal . escalarPorciones n) r
                  =
-                 ((*n) . pesoTotal) r  ?
+                 ((*n) . pesoTotal) r
    Por def de (.), es equivalente decir:
    ¿ pesoTotal (escalarPorciones n r) = (*n) (pesoTotal r) ?
    Por principio de induccion estructural sobre la estructura de

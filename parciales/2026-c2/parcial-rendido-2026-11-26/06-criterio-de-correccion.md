@@ -79,8 +79,8 @@ Esta lectura se hizo ampliando las grillas y reemplaza la de `03-correcciones-y-
 | Caso base | "Faltó conmut" (A) | B- |
 | Caso base | Llama "beta reducción" a `(*n) g = g * n`; es sección de operadores (B) | B- |
 | Planteo | Marca roja sobre el orden de los `para todo` (C) | R+ |
-| Planteo | "Falta paréntesis" y una marca sobre la extensionalidad (B) | R |
-| Planteo | Falta la TI de `Montaje`, más otras notas (A) | R- |
+| Planteo | "Falta paréntesis" y tipos en los `para todo` de la extensionalidad: "El ppio de ext. no lo pondría acá" (B) | R |
+| Planteo | Falta la TI de `Montaje`, falta `para todo n`, `?` sin cerrar, tipo de `r` en la extensionalidad ("siendo r una Receta cualquiera"), sin `Sea` (A) | R- |
 | Inductivos | Cadena correcta, con detalles en lemas (C) | B-- |
 | Inductivos | Falta el paso con el lema; `Mezcla` no tiene lado derecho (B) | R- |
 | Inductivos | `pesoTotal.2` usado como suma; falta la TI de `Montaje` (A) | R- |

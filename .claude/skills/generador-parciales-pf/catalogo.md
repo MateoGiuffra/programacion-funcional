@@ -46,7 +46,7 @@ Sistemas de riego, subte/transporte, cadenas de suministro, colonia espacial, pe
 - **Conmutación con map**: `components (replace f sp) = map f (components sp)`. Lemas de lista usados: `map f (xs ++ ys) = map f xs ++ map f ys`.
 - **Roundtrip**: `g . f = id`; casos: constructor base y cada recursivo; HI en cada subestructura; cierre con `id`.
 - **eval . simp = eval**: un lema por función auxiliar `simpX` (análisis por casos del patrón), HI en subestructuras, uso de lemas de lista (`++`, `map`, `quitar`).
-- **Con extensionalidad + (.)**: `(f . g) x = f (g x)`, luego `sea e cualquiera`. Con función de dos argumentos (`flip`, `appDup`, `uncurry`): desplegar su definición primero.
+- **Con extensionalidad + (.)**: `(f . g) x = f (g x)`, luego `Sea e :: T` (tipos solo ahí, no en los `para todo`). Con función de dos argumentos (`flip`, `appDup`, `uncurry`): desplegar su definición primero.
 - **Con acumulador/arg extra** (`occursWith x g`): enunciar la propiedad generalizada como lema (ej. LEMA con `g` genérico), probarlo por inducción, y derivar el caso original instanciando `g = id`.
 - **Guiada**: "desarrollar únicamente los casos X e Y" (se usa en `recu` y en parciales largos).
 

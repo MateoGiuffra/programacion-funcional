@@ -158,7 +158,7 @@ Variantes:
 
 ## 3b. Estilo REAL del profe (PDF resuelto, MultiSets 2021s2: `evalMSE . simpMSE = evalMSE`)
 
-Modelo corto para imitar/comparar (copiado de su resolución; la plantilla de la sección 3 es la notación del usuario, esto es lo que el docente muestra):
+Modelo corto para imitar/comparar (copiado de su resolución; la plantilla de la sección 3 es la notación del usuario, esto es lo que el docente muestra). **No copiar los tipos en los `para todo`:** en 2026-c2 el profe marcó eso ("El ppio de ext. no lo pondría acá"); los tipos van solo en el `Sea`.
 
 ```
 PROP: ¿ evalMSE . simpMSE = evalMSE ?
@@ -210,7 +210,7 @@ Rasgos observados (el profe NO hace todo como el usuario):
 ## 3c. Checklist de corrección de demos (lo que el profe exige; usar al revisar las del usuario)
 
 Revisar en este orden y señalar UN ítem fallado a la vez (pistas graduales):
-1. [ ] **Planteo completo** (formato obligatorio en SKILL.md): `PROP:` con `¿ ... ?`, `DEM:`; si hay `(.)`/igualdad de funciones: extensionalidad con paréntesis en ambos lados y `para todo <param>` antes que la variable nueva; desplegar `(.)` en ambos lados; `Sea ...` con tipos; principio y variable. Compose bien parseado (E1).
+1. [ ] **Planteo completo** (formato obligatorio en SKILL.md): `PROP:` con `¿ ... ?`, `DEM:`; si hay `(.)`/igualdad de funciones: extensionalidad con paréntesis en ambos lados y `para todo <param>` antes que la variable nueva; desplegar `(.)` en ambos lados; `Sea ...` con los tipos de todas las variables (tipos solo ahí, no en los `para todo`); principio y variable. Compose bien parseado (E1).
 2. [ ] **Variable de inducción** correcta; el tipo recursivo; parámetros fijos genéricos; casos base sin fijar otras variables.
 3. [ ] **Casos planteados antes** de desarrollar: uno por constructor, ni uno más ni menos; HI por cada posición recursiva (sobre las subestructuras, no sobre el nodo; E2); TI con la variable sustituida en AMBOS lados.
 4. [ ] **Notación**: HI `¡ ! `, TI `¿ ?`, lemas `¿ ?`; nombres de variables iguales al planteo (E3).

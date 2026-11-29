@@ -66,7 +66,7 @@ Ningún parcial viejo declara puntaje; se usa una rúbrica propia por 100 pts y 
 
 ## 6. Formato de demostración (obligatorio, convenciones del usuario)
 
-- Enunciar la propiedad con `¿ ... ?`; si hay `(.)` o igualdad de funciones: **principio de extensionalidad** ("sea x un ... cualquiera") y desplegar `(.)`.
+- Enunciar la propiedad con `¿ ... ?`; si hay `(.)` o igualdad de funciones: **principio de extensionalidad** y desplegar `(.)`. Sin tipos ni "sea x un ... cualquiera" en esa línea: los tipos van solo en el `Sea`, justo antes de inducir.
 - Planteo, en este orden: `PROP: ¿ para todo n. f . g n = h n ?` / `DEM:` / "Por principio de extensionalidad, es equivalente decir ¿ para todo n. para todo e. (f . g n) e = (h n) e ?" / "Por def. de (.), en ambos lados, es equivalente decir ..." / "Sea e :: T, n :: Int." / "Por principio de inducción estructural, sobre la estructura de e." (detalle en la skill `profe-pf`), y casos nombrados `Caso base: e=Vacio)`, `Caso ind. 1: e=Nodo x e1)`, TODOS planteados (HI/TI) antes de desarrollar cualquiera.
 - Casos de **inducción estructural**: `casoBase)`, `casoInductivo1)`, ... uno por constructor, cada uno con **HI** (`¡ ... !`, HI1/HI2 si hay varias posiciones recursivas) y **TI** (`¿ ... ?`).
 - Sección `DEMO:` aparte: cada caso con **LI** y **LD** como cadenas de `=`, justificando cada paso a la derecha (`-- foo.2`, `-- HI`, `-- LEMA-NOMBRE`, `-- def (.)`, `-- map.2`).

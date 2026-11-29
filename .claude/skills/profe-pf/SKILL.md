@@ -32,7 +32,7 @@ Por def. de (.), en ambos lados, es equivalente decir
 Sea r :: Receta, n :: Int.
 Por principio de inducción estructural, sobre la estructura de r.
 ```
-Chequear en orden: (1) `PROP:` declarada, con `¿ ?` y sus `para todo`; (2) `DEM:`; (3) paréntesis en ambos lados al agregar el argumento; (4) `para todo n` primero y `r` adentro; (5) `(.)` desarmado en ambos lados; (6) `Sea ...` con tipos antes de inducir; (7) sobre qué se induce.
+Chequear en orden: (1) `PROP:` declarada, con `¿ ?` y sus `para todo`; cada `¿` cierra con `?`; (2) `DEM:`; (3) paréntesis en ambos lados al agregar el argumento; (4) `para todo n` primero y `r` adentro, en todas las líneas; (5) `(.)` desarmado en ambos lados; (6) **tipos solo en el `Sea`**, con todas las variables, justo antes de inducir: nunca en los `para todo` ni en la línea de extensionalidad (el profe marcó "El ppio de ext. no lo pondría acá"); (7) sobre qué se induce.
 **Excepción: el parámetro cambia en la recursión** (ej. `intensidadRestante (i + p) r`). No fijarlo: si hacés `Sea i`, la HI solo vale para ese `i` y no se puede usar con `i + p`. Presentar solo la variable inducida (`Sea r :: Red.`) y dejar `para todo i.` escrito en la PROP, las HI y las TI; dentro de cada caso, `Sea i :: Ataque.` Antes de escribir el `Sea`, mirar las ecuaciones: ¿alguna llamada recursiva cambia el parámetro?
 Si la propiedad no es una igualdad de funciones: `PROP:`, `DEM:`, `Sea ...` y el principio que se usa (sin extensionalidad).
 Los lemas se plantean igual: `LEMA-X) ¿ para todo ... ?`, `DEM:`, `Sea ...`, principio. No olvidar el `para todo` de los parámetros.
