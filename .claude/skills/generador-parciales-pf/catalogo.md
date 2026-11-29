@@ -1,65 +1,69 @@
-# Catálogo de dominios y mecánica para inventar nuevos
+# Catálogo: usados, tonos y cómo inventar
 
-## Dominios ya usados (NO reutilizar tal cual)
+## Parciales reales (no reciclar su ADT con otro nombre)
 
-| dominio | ADT (resumen) | forma | esquemas pedidos | demo |
-|---|---|---|---|---|
-| ThreeT (2018s1) | `Leaf a \| Branch a T T T` | árbol ternario | fold | `sizeTT = sumTT . mapTT (const 1)`, `sum . leavesTT = sumTT`, `maximum . leavesTT = maxTT` |
-| La Tortuga (2021s1) | `Go \| Turn \| GrabPen \| TCommand :#: TCommand`; `compileT :: TCommand -> Turtle -> (LineAssembly, Turtle)` | DSL con secuencia infija y estado hilado | (no relevado) | (no relevado) |
-| MultiSet (2021s2) | `EmptyMS \| AddMS \| RemoveMS \| UnionMS \| MapMS (a->a)` | lenguaje de expresiones | fold + rec | `evalMSE . simpMSE = evalMSE` (3 lemas por función auxiliar) |
-| Nim (2023s1 R1) | `Nim = Empty \| Heap Int Nim`; `GameTree = Nil \| Node (Move, GameTree) GameTree` | lista + árbol hijo/hermano | fold + rec (ambos) | `toGT . toAG = id` |
-| Animaciones | `Espera \| Mov \| Sec \| Par` | DSL secuencia/paralelo | fold + rec | `duracion . alargar k = (k*) . duracion` |
-| Spaceship | `Module Component S S \| Plug` | binario con datos | fold | `components (replace f s) = map f (components s)` |
-| PrefixT | `Nil \| Node a T T T` | ternario de búsqueda | fold | `uncurry couple . decouple = id` (AB/Tree/TipTree) |
-| Tipado simple (S2 2025) | `Exp` (6 constr., con funciones) + `Cmd` + `State` | expresiones + imperativo | fold + rec | `typecheck = tvalue . flip evalExp env` (solo Var y RelOp) |
-| Calabozos (Recu 2c2025) | `Salida \| Celda r \| Pasillo Int C \| Bifurcacion C g C` | camino/bifurcación, 2 parámetros de tipo | fold + rec | `cantCeldas . appDup (liberarMuchos . mapa) = const 0` (solo Celda y Pasillo) |
-| Incidente en el Núcleo (2026-c1) | `Red` con Terminal/Servidor/Firewall/Switch | acumulador bloqueante + bifurcación dinámica | fold | (parcial real actual; sus forks en parciales/ia no cuentan como evidencia) |
+| Parcial | ADT (resumen) | Función adentro | Demo |
+|---|---|---|---|
+| Incidente en el Núcleo (2026-c1) | `Terminal \| Servidor Potencia R \| Firewall (Ataque->Bool) R \| Switch (Ataque->Dir) R R` | bloquea / ordena, sobre el acumulador | `intensidadRestante i . combinarFirewalls = intensidadRestante i` |
+| Recetas (2026-c2) | `Ingrediente \| Sustituto ([Sabor]->Bool) R R \| Mezcla \| Montaje` | elige, sobre `saboresDe` | `pesoTotal . escalarPorciones n = (*n) . pesoTotal` |
+| Acueductos (recu 2026-c1) | `Vertiente \| Filtro (Caudal->Bool) A \| Confluencia \| Divergencia` | anula, sobre el caudal | `maximoCaudal . comprimirAcueducto = maximoCaudal` |
+| Calabozos (recu 2c2025) | `Salida \| Celda r \| Pasillo Int C \| Bifurcacion C g C` | — (dos parámetros de tipo) | `cantCeldas . appDup (liberarMuchos . mapa) = const 0` |
+| Tipado simple (S2 2025) | `Exp` con operaciones como funciones, `Cmd`, `State` | operaciones | `typecheck = tvalue . flip evalExp env` |
+| Animaciones | `Espera \| Mov \| Sec \| Par` | — | `duracion . alargar k = (k*) . duracion` |
+| MultiSet (2021s2) | `EmptyMS \| AddMS \| RemoveMS \| UnionMS \| MapMS (a->a)` | transforma | `evalMSE . simpMSE = evalMSE` |
+| Nim (2023s1), ThreeT (2018s1), PrefixT, Spaceship, Tortuga (2021s1) | lista con montones, ternarios, binario con datos, DSL con `:#:` | — | roundtrip, `size` contra `sum . map`, `map` |
 
-Observaciones de estilo: los ADTs reales mezclan datos con funciones, parámetros de tipo, y a veces un segundo tipo auxiliar (Pen/Turtle, State, Line/LineAssembly, Path/Instr).
+## Generados (no repetir forma, dominio ni tono de los últimos 3)
 
-## Dominios disponibles (sin usar)
+| N° | Dominio | Nivel | Forma | Función adentro | Tono | Demo |
+|---|---|---|---|---|---|---|
+| 001 | torneo | facil | binario con base vacía | — | neutro | — |
+| 002 | facturación | medio | binario + unario con factor | — | neutro | — |
+| 003 | mensajería | parcial (formato viejo) | 2 base, 2 unarios, binario | `Edicion (String->String)` transforma | neutro | — |
+| 004 | demo del `if` | práctica de demo | lista | — | — | — |
+| 005 | mudanza | dificil | unario con rótulo, unario con predicado, binario ordenado | `Fragil (Kilos->Bool)` sobre el peso de lo que va **encima** (viene del hermano) | crónica familiar, primera persona, humor | `para todo e. rotos e . encajonar r = rotos e` (HI generalizada, 2 lemas) |
+| 006 | fiesta de 15 | parcial | 2 base, unario con predicado, binario | `Bis ([Genero]->Bool)` repite, sobre `generos` | instrucciones del DJ, coloquial | `temasQueSuenan . remixar f = map f . temasQueSuenan` |
+| 007 | circuitos de lámparas | parcial | polimórfico `Circuito a`, 2 binarios de semántica opuesta | — | instructivo de kit escolar, seco y numerado | `conduce . simplificar = conduce` (lema por auxiliar, por casos) |
 
-Sistemas de riego, subte/transporte, cadenas de suministro, colonia espacial, permisos/ACL, autómata de videojuego, protocolo de red, árbol genealógico, circuito eléctrico, delivery, cadena alimenticia, facturación con descuentos encadenados, receta/cocina con pasos, compilador de planillas (celdas con fórmulas), editor de texto con undo/redo (comandos), playlist con efectos, cinta de montaje en fábrica, torneo de eliminatorias, cultivos y estaciones, biblioteca con préstamos, mazo de cartas con reglas, mensajería con reenvíos, semáforos/ciudad, inventario de mochila RPG.
+Los generados de `parciales/generados/ia/` son forks de reales: no cuentan como dominios nuevos.
 
-## Estilo del profe visible en el PDF resuelto de MultiSet (2021s2)
+## Tonos (registro de la descripción)
 
-- Ej. 1 con aux de parámetro extra (`occursMSEWith x g`, `g . f` en `MapMS`), `delta :: Bool -> Int`, `let` para el resultado recursivo; reglas de simplificación como un aux por regla (`simpRemoveMS`, `simpUnionMS` con ecuaciones solapadas, `simpMapMS`) y un lema `evalMSE-<aux>` por aux. Enunciado: ej. 2 = solo la propiedad, ej. 3 = tipos de fold/rec, ej. 4 = reescritura. Para generar demos de nivel parcial: diseñar un `simp` con un aux por regla para que cada lema salga por casos.
-- Ver profe-pf/patrones.md 3b para el formato exacto de la demo.
+Usados: crónica de ciencia ficción (Incidente), restaurante en un barco (Recetas), técnico seco (Acueductos, Calabozos, Tipado, 007), juego (Animaciones), crónica familiar en primera persona (005), instrucciones coloquiales de un DJ (006).
 
-## Mecánica para inventar un dominio nuevo (6 pasos)
+Disponibles: reglamento burocrático de un ministerio absurdo · bitácora de expedición · cuento infantil · acta de un consorcio de vecinos · relato policial · folleto turístico · manual de un videojuego retro · relato de radio deportiva · carta de una abuela · informe de laboratorio · leyenda de pueblo · guion de un programa de cocina.
 
-1. **Elegir forma** (aridad recursiva fija): hoja / unario / binario / ternario / DSL secuencia-paralelo / lenguaje de expresiones.
-2. **Asignar rol por constructor** (mezclar al menos 3 roles distintos):
-   - caso base con dato (`Celda r`, `Leaf a`) y/o caso base vacío (`Salida`, `Plug`, `Nil`);
-   - unario que **modifica/anota** (`Pasillo Int`, `AddMS x`, `Go d`);
-   - unario que **transforma** con una función (`MapMS f`, `TextAritOp f`);
-   - binario que **combina en serie** (`Sec`, `:#:`) o **en paralelo** (`Par`, `UnionMS`);
-   - binario que **bifurca con dato en el medio** (`Bifurcacion c g c`, `Module c s s`);
-   - nodo con **predicado o función de decisión** (`Firewall (Ataque -> Bool)`).
-3. **Definir una semántica evaluable** (qué significa un valor: lista, entero, Maybe, función de estado). Esa es la función `eval`/`run` que aparece en la demo.
-4. **Definir una transformación que preserve la semántica** (`simp`, `normaliza`, `alargar`, `replace`, `optimizar`). La demo típica: `eval . transformacion = eval` o `eval . transformacion k = (k op) . eval`.
-5. **Derivar 4-8 funciones de ej. 1** mezclando: contar/sumar (`size`), aplanar (`leaves`/`mapa`), buscar (`Maybe`), transformar (`map`/`cambio`), una que necesite auxiliar con parámetro extra o tupla, una con `Maybe`/error.
-6. **Elegir la propiedad de la demo** entre: (a) `eval . simp = eval`; (b) roundtrip entre dos representaciones; (c) conmutación `f . map-like g = h . f`; (d) `length`/`size` vs `map`; (e) relación con listas (`f x = foldr ... (toList x)`).
+## Dominios disponibles
 
-## Plantillas de demostración recurrentes
+Riego por turnos, subte con combinaciones, cadena de suministro, colonia espacial, permisos de un edificio, protocolo de mensajes con reintentos, árbol genealógico, delivery con escalas, cadena alimenticia, testamento con legados y mitades, planilla de cálculo con fórmulas, editor de texto con deshacer, cinta de montaje de una fábrica, cultivos por estación, biblioteca con préstamos, mazo con reglas, semáforos de una ciudad, mochila de un juego de rol, expediente que pasa por oficinas, observatorio con turnos de telescopio.
 
-- **Conmutación con map**: `components (replace f sp) = map f (components sp)`. Lemas de lista usados: `map f (xs ++ ys) = map f xs ++ map f ys`.
-- **Roundtrip**: `g . f = id`; casos: constructor base y cada recursivo; HI en cada subestructura; cierre con `id`.
-- **eval . simp = eval**: un lema por función auxiliar `simpX` (análisis por casos del patrón), HI en subestructuras, uso de lemas de lista (`++`, `map`, `quitar`).
-- **Con extensionalidad + (.)**: `(f . g) x = f (g x)`, luego `Sea e :: T` (tipos solo ahí, no en los `para todo`). Con función de dos argumentos (`flip`, `appDup`, `uncurry`): desplegar su definición primero.
-- **Con acumulador/arg extra** (`occursWith x g`): enunciar la propiedad generalizada como lema (ej. LEMA con `g` genérico), probarlo por inducción, y derivar el caso original instanciando `g = id`.
-- **Guiada**: "desarrollar únicamente los casos X e Y" (se usa en `recu` y en parciales largos).
+## Qué puede hacer la función de un constructor (variar)
 
-## Ejemplos de propiedades verosímiles por nivel (inspiración, adaptar al ADT nuevo)
+| Efecto | Visto en | Lectura típica |
+|---|---|---|
+| Bloquear todo | Incidente (`Firewall`) | `Maybe` en la semántica |
+| Elegir una de dos | Recetas (`Sustituto`) | `if` en la semántica |
+| Anular la parte | Acueductos (`Filtro`) | valor neutro (0, `[]`) |
+| Decidir el orden | Incidente (`Switch`) | el acumulador pasa de una rama a la otra |
+| Repetir | 006 (`Bis`) | duplica el aporte |
+| Dañar lo de adentro según el contexto | 005 (`Fragil`) | el contexto viene del hermano |
+| Transformar el valor | MultiSet (`MapMS`), 003 (`Edicion`) | `map` en la semántica |
+| Sin usar todavía | — | decidir cuántas veces, decidir hasta dónde se recorre, desempatar, renombrar según una regla |
 
-- facil: `size = sum . map (const 1) . toList`; `length (toList (mapT f t)) = length (toList t)`.
-- medio: `toList (mapT f t) = map f (toList t)`; `eval (simp e) = eval e` con una sola regla de simplificación.
-- parcial: `eval . simp = eval` con 3 reglas y 2 lemas; `cantX . liberar = ...`; roundtrip con dos representaciones.
-- recu: propiedad generalizada con acumulador (`aux x g`), con lema auxiliar no obvio; composición de tres funciones.
+Y qué mira: un acumulador que viene de afuera, una observación dada en la base (`saboresDe`, `generos`), el resultado de la subestructura, o algo que viene de un hermano.
 
-## Notas de rúbrica por ejercicio (para el archivo de soluciones)
+## Mecánica para inventar (en este orden)
 
-- Recursión explícita: casos base y recursivos correctos, tipo correcto, uso de ejemplo; descuento chico por no usar la auxiliar sugerida si la solución igual es correcta.
-- fold/rec: tipo correcto (un parámetro por constructor, funciones con la aridad del constructor; en `rec` cada hijo recursivo trae el valor y el hijo original), implementación estructural.
-- Reescritura: ninguna recursión explícita fuera de los esquemas; las auxiliares con tupla se expresan como el resultado del fold.
-- Demostración: extensionalidad correcta (3), casos y HI/TI bien planteados (7), cada paso justificado con su ecuación (resto), lemas enunciados y usados correctamente, `VALE ESTE CASO`. Una demo mal cerrada pero bien estructurada no puntúa 0.
+1. **Semántica:** qué significa un valor (un número, una lista, un `Maybe`, un estado que se hila).
+2. **Constructor con función:** qué mira y qué efecto tiene (tabla de arriba). Si mira una observación, darla en la base.
+3. **Resto de constructores:** 3 o 4 en total, cada uno con un rol propio (base con dato, unario que anota o modifica, binario en serie o en paralelo, bifurcación con dato). Aplicar la prueba de relleno de SKILL.md.
+4. **Propiedad y lema**, antes de seguir: una transformación que preserve lo que lee la función del constructor (lema por inducción), o que use un auxiliar por casos (lema por casos). En `dificil`, que la semántica tenga un parámetro que cambia.
+5. **Funciones del ej. 1:** de tipos distintos (anatomia.md, sección 6), incluida la transformación de la propiedad y una trampa de original contra procesado.
+6. **Ejemplos:** 2 a 4 valores con nombre que activen cada regla; al menos uno que haga caer la trampa.
+
+## Ejemplos de propiedades por nivel
+
+- facil: `size = length . toList`; `length (toList (mapT f t)) = length (toList t)`.
+- medio: `toList (mapT f t) = map f (toList t)`; `eval . simp = eval` con una sola regla.
+- parcial: `sem . trans = sem` con un lema por inducción sobre la observación dada; `obs . trans f = map f . obs` con lema y `if`.
+- dificil: semántica con acumulador que cambia (HI generalizada) más un lema; `eval . simp = eval` con un auxiliar por casos.
