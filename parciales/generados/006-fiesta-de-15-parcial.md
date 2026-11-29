@@ -8,8 +8,6 @@ Buenas, soy **DJ Toti**. El sábado pasamos música en los 15 de Mica y la famil
 
 Una parte de la fiesta puede ser un **tema**, con su título, su género y lo que dura en minutos. Puede ser un **brindis**: unos minutos sin música mientras el tío Rubén dice unas palabras, que nunca son pocas. Puede ser una **tanda**, en la que suena una parte y, cuando termina, la otra. Y está el famoso **bis**: cada bis trae anotado un pedido de la pista sobre **los géneros de esa parte, tal como figuran en la grilla** (los da la función `generos`, ya hecha). Si los géneros cumplen el pedido, la gente pide otra y la parte suena **dos veces seguidas**. Si no, suena una vez. En la grilla escrita un bis no repite nada: la repetición pasa recién en la pista.
 
-La fiesta arranca en el minuto 0 y nunca hay huecos entre una parte y la siguiente.
-
 ```haskell
 import Data.List (sortBy, groupBy)
 
@@ -93,16 +91,16 @@ remixar :: (Titulo -> Titulo) -> Fiesta -> Fiesta
 remixar = undefined
 ```
 
-**d)** `minutoDeInicio`, que dado un título describe el minuto en que ese tema empieza a sonar por primera vez, o `Nothing` si no suena nunca.
-- `minutoDeInicio "Vals" fiesta = Just 0`
-- `minutoDeInicio "Tusa" fiesta = Just 10`
-- `minutoDeInicio "Muchacha" fiesta = Just 21`
-- `minutoDeInicio "Despacito" fiesta = Nothing`
-- `minutoDeInicio "Muchacha" (Tanda (Brindis 2) (Tema "Muchacha" "rock" 5)) = Just 2`
+**d)** `primerTemaDe`, que dado un género describe el título del primer tema de ese género que suena, o `Nothing` si no suena ninguno.
+- `primerTemaDe "reggaeton" fiesta = Just "Tusa"`
+- `primerTemaDe "rock" fiesta = Just "Muchacha"`
+- `primerTemaDe "jazz" fiesta = Nothing`
+- `primerTemaDe "pop" laDeMica = Just "La de Mica"`
+- `primerTemaDe "rock" (Tanda (Tema "Muchacha" "rock" 5) (Tema "De musica ligera" "rock" 6)) = Just "Muchacha"`
 
 ```haskell
-minutoDeInicio :: Titulo -> Fiesta -> Maybe Minutos
-minutoDeInicio = undefined
+primerTemaDe :: Genero -> Fiesta -> Maybe Titulo
+primerTemaDe = undefined
 ```
 
 **e)** `grabar`, que describe la parte tal como quedó en el video de la fiesta: sin ningún bis. Lo que se repitió aparece como una tanda de la parte grabada consigo misma, y lo que no se repitió aparece una sola vez.
@@ -152,8 +150,8 @@ temasQueSuenan' = undefined
 remixar' :: (Titulo -> Titulo) -> Fiesta -> Fiesta
 remixar' = undefined
 
-minutoDeInicio' :: Titulo -> Fiesta -> Maybe Minutos
-minutoDeInicio' = undefined
+primerTemaDe' :: Genero -> Fiesta -> Maybe Titulo
+primerTemaDe' = undefined
 
 grabar' :: Fiesta -> Fiesta
 grabar' = undefined
@@ -205,9 +203,10 @@ main = do
     -- Bis <fun> (Tanda (Tema "RMX Cumbia del Sol" "cumbia" 3) (Tema "RMX Tusa" "reggaeton" 4))
   print (temasQueSuenan (remixar ("RMX " ++) entrada))          -- ["RMX Vals"]
   print (duracion (remixar reverse fiesta))                     -- 30
-  print (map (\t -> minutoDeInicio t fiesta) ["Vals", "Tusa", "Muchacha", "Despacito"])
-    -- [Just 0,Just 10,Just 21,Nothing]
-  print (minutoDeInicio "Muchacha" (Tanda (Brindis 2) (Tema "Muchacha" "rock" 5)))   -- Just 2
+  print (map (\g -> primerTemaDe g fiesta) ["reggaeton", "rock", "jazz"])
+    -- [Just "Tusa",Just "Muchacha",Nothing]
+  print (primerTemaDe "pop" laDeMica)                           -- Just "La de Mica"
+  print (primerTemaDe "rock" (Tanda (Tema "Muchacha" "rock" 5) (Tema "De musica ligera" "rock" 6)))   -- Just "Muchacha"
   print (grabar previa)
     -- Tanda (Tanda (Tema "Cumbia del Sol" "cumbia" 3) (Tema "Tusa" "reggaeton" 4)) (Tanda (Tema "Cumbia del Sol" "cumbia" 3) (Tema "Tusa" "reggaeton" 4))
   print (grabar laDeMica)
@@ -225,8 +224,8 @@ main = do
                && show (remixar' ("x" ++) p) == show (remixar ("x" ++) p)
                && show (grabar' p) == show (grabar p)
              | p <- ps ])                                       -- True
-  print (and [ minutoDeInicio' t p == minutoDeInicio t p
-             | p <- ps, t <- ["Vals", "Tusa", "Muchacha", "La de Mica", "Despacito"] ])   -- True
+  print (and [ primerTemaDe' g p == primerTemaDe g p
+             | p <- ps, g <- ["clasica", "cumbia", "reggaeton", "rock", "pop", "jazz"] ])   -- True
   -- propiedad del Ejercicio 2 sobre ejemplos
   print (and [ temasQueSuenan (remixar f p) == map f (temasQueSuenan p)
              | p <- ps, f <- [("RMX " ++), reverse] ])          -- True

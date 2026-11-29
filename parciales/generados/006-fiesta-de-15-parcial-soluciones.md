@@ -31,12 +31,11 @@ remixar f (Brindis m)   = Brindis m                                            -
 remixar f (Bis q p)     = Bis q (remixar f p)                                  -- remixar.3
 remixar f (Tanda p1 p2) = Tanda (remixar f p1) (remixar f p2)                  -- remixar.4
 
-minutoDeInicio :: Titulo -> Fiesta -> Maybe Minutos
-minutoDeInicio x (Tema t _ _)  = if x == t then Just 0 else Nothing
-minutoDeInicio x (Brindis _)   = Nothing
-minutoDeInicio x (Bis _ p)     = minutoDeInicio x p
-minutoDeInicio x (Tanda p1 p2) = siNoEsta (minutoDeInicio x p1)
-                                          (fmap (duracion p1 +) (minutoDeInicio x p2))
+primerTemaDe :: Genero -> Fiesta -> Maybe Titulo
+primerTemaDe x (Tema t g _)  = if x == g then Just t else Nothing
+primerTemaDe x (Brindis _)   = Nothing
+primerTemaDe x (Bis _ p)     = primerTemaDe x p
+primerTemaDe x (Tanda p1 p2) = siNoEsta (primerTemaDe x p1) (primerTemaDe x p2)
 
 siNoEsta :: Maybe a -> Maybe a -> Maybe a
 siNoEsta Nothing my = my
@@ -51,8 +50,8 @@ grabar (Tanda p1 p2) = Tanda (grabar p1) (grabar p2)
 
 Trampas:
 - **`grabar`, caso `Bis`:** la condición va sobre `generos p`, la parte **original**. Con `generos (grabar p)`, `laDeMica` sale dos veces en vez de cuatro: grabar el bis de adentro duplica `"pop"`, y el pedido "un solo género" deja de cumplirse.
-- **`minutoDeInicio`, caso `Bis`:** el tema suena por primera vez en la primera pasada, se cumpla el pedido o no.
-- **`minutoDeInicio`, caso `Tanda`:** lo que se encuentra en la segunda parte se corre en `duracion p1`, que cuenta los brindis y las repeticiones.
+- **`primerTemaDe`, caso `Bis`:** la parte suena al menos una vez, se cumpla el pedido o no. Devolver `Nothing` cuando el pedido no se cumple falla en `primerTemaDe "rock" fiesta` (da `Nothing` en vez de `Just "Muchacha"`).
+- **`primerTemaDe`, caso `Tanda`:** manda la primera parte. Con `siNoEsta` al revés, el ejemplo de los dos temas de rock da `Just "De musica ligera"`.
 
 ## Ejercicio 2
 
@@ -307,11 +306,11 @@ temasQueSuenan' = recFiesta (\t _ _ -> [t]) (const [])
 remixar' :: (Titulo -> Titulo) -> Fiesta -> Fiesta
 remixar' f = foldFiesta (\t g m -> Tema (f t) g m) Brindis Bis Tanda
 
-minutoDeInicio' :: Titulo -> Fiesta -> Maybe Minutos
-minutoDeInicio' x = recFiesta (\t _ _ -> if x == t then Just 0 else Nothing)
-                              (const Nothing)
-                              (\_ _ h -> h)
-                              (\p1 h1 _ h2 -> siNoEsta h1 (fmap (duracion p1 +) h2))
+primerTemaDe' :: Genero -> Fiesta -> Maybe Titulo
+primerTemaDe' x = foldFiesta (\t g _ -> if x == g then Just t else Nothing)
+                             (const Nothing)
+                             (\_ h -> h)
+                             siNoEsta
 
 grabar' :: Fiesta -> Fiesta
 grabar' = recFiesta Tema Brindis
@@ -320,8 +319,7 @@ grabar' = recFiesta Tema Brindis
 ```
 
 - **`rec` en `duracion'`, `temasQueSuenan'` y `grabar'`:** el `Bis` necesita `generos p` de la parte original, que el resultado recursivo no trae.
-- **`rec` en `minutoDeInicio'`:** necesita `duracion p1`.
-- **`fold` en `remixar'`:** alcanza. Con `rec` cabe "¿Por qué no foldFiesta?".
+- **`fold` en `remixar'` y `primerTemaDe'`:** alcanza. Con `rec` cabe "¿Por qué no foldFiesta?".
 
 ## Ejercicio 5
 
@@ -350,7 +348,7 @@ temaDeLaNoche p = case vecesQueSuena p of
 | Inciso | Error típico | Marca probable | Letra probable |
 |---|---|---|---|
 | 1a, 1b | en `Bis`, mirar `duracion` o `temasQueSuenan` en vez de `generos p` | da mal | R a R- |
-| 1d | no sumar `duracion p1` a lo que se encuentra en `p2` | da mal | R- |
+| 1d | en `Bis`, devolver `Nothing` si el pedido no se cumple, o `siNoEsta` al revés en `Tanda` | da mal / "Al revés" | R- |
 | 1e | la condición sobre `generos (grabar p)` | "El análisis debe ser sobre el original" | R- a R-- (Recetas, 1e) |
 | 2 · lema | falta `LEMA-GEN` (el importante) o solo el del `if` | "Falta lema" | — |
 | 2 · CI | `LEMA-MAP-IF` sin decir que `map f` es estricta | "map f estricta" | B- a R+ |
@@ -378,4 +376,6 @@ Columnas de la grilla (las mismas 20 de Recetas):
   - todos los ejemplos;
   - las reescrituras contra las explícitas, en 7 fiestas;
   - la propiedad y `LEMA-GEN` con dos funciones de remix;
-  - que `generos (grabar previa)` difiere de `generos previa`, que es lo que hace caer la trampa.
+  - que `generos (grabar previa)` difiere de `generos previa`, que es lo que hace caer la trampa;
+  - las dos trampas de `primerTemaDe`, con versiones equivocadas escritas a propósito;
+- **Cambio:** el 1d era `minutoDeInicio`, que recorría dos veces (`duracion p1` en `Tanda`). Se cambió por `primerTemaDe`, de un solo recorrido.

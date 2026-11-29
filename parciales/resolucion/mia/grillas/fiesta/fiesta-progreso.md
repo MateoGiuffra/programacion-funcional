@@ -18,3 +18,5 @@
 **3:** ET estructural, tipo · ED estructural, definición · PT primitiva, tipo · PD primitiva, definición
 
 Parcial de práctica generado (`parciales/generados/006-fiesta-de-15-parcial.md`): no hay grilla rendida ni aprobada de referencia. **Intentos:** letras estimadas; marcas en `fiesta-intento-NN.md`.
+
+**Cambio de enunciado:** desde el intento 2, el 1d es `primerTemaDe`. El intento 1 corrigió `minutoDeInicio`, que se sacó del parcial porque recorría dos veces.

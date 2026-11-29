@@ -67,6 +67,10 @@ El parcial se sostiene en la descripción. Las consignas del ej. 1 dicen "que de
 
 - 4 funciones (`dificil`) o 5 (`parcial`), de **tipos distintos** (tabla en [anatomia.md](anatomia.md), sección 6). Siempre: al menos un `Maybe`, una transformación que devuelve el tipo, y una función cuya trampa es original contra procesado.
 - `dificil` además: un parámetro que cambia en la recursión (acumulador hilado) y una función que necesita devolver dos cosas o combinar `Maybe`.
+- **Un solo recorrido** (regla del usuario, ver [anatomia.md](anatomia.md), sección 6). Ninguna función del ej. 1 llama a otra función recursiva sobre un hijo: ni a otra del ej. 1 ni a una auxiliar propia. Única excepción: la observación dada que lee el constructor con función (`saboresDe`, `generos`).
+  - Si una función necesita dos datos de cada parte, los devuelve juntos en una tupla, en la misma pasada (`pasosHastaBloqueo`). Eso queda solo para `dificil`.
+  - El ej. 5 (listas) sí puede combinar varias funciones.
+  - Prueba: en las soluciones, buscar ecuaciones con `g p`, donde `g` es recursiva sobre el tipo y `p` es un hijo. Si aparece una, rediseñar la función. Caso real: `minutoDeInicio` (006) usaba `duracion p1` en `Tanda`, y se cambió por `primerTemaDe`.
 - Sin AYUDAs (sección 9): solo el tipo de cada función.
 
 ## 7. Ejercicio 2: la propiedad
@@ -140,6 +144,7 @@ El usuario copia bloques del `.md` a su `.hs`, en orden.
 - [ ] La propiedad y cada lema valen en muchos casos probados (incluidos casos borde y varios valores del parámetro).
 - [ ] La demo, paso a paso: cada `=` usa una ecuación numerada, la HI con el parámetro correcto, un lema demostrado o un lema de listas dado. Sin propiedades falsas.
 - [ ] Hay al menos un lema, y sale de la sección 7.
+- [ ] Un solo recorrido en el ej. 1 (sección 6): ninguna ecuación llama a otra función recursiva sobre un hijo, salvo la observación dada.
 - [ ] Ningún constructor de relleno (sección 4). Ningún `[T]` recursivo.
 - [ ] Cada función tiene ejemplos con valores con nombre y al menos uno trampa donde corresponde.
 - [ ] Cada regla que usa una solución está en la descripción o en un ejemplo. Nada ambiguo.

@@ -85,6 +85,12 @@ Patrón: se dan las funciones que la propiedad o el predicado necesitan y que no
 
 Cada parcial mezcla 4 o 5 tipos distintos. Siempre hay al menos un `Maybe`, una transformación y una trampa de "original contra procesado".
 
+**Un solo recorrido** (según el usuario, que rindió Recetas e Incidente):
+- En el ej. 1 de los reales, ninguna función recorre la estructura más de una vez.
+- Lo único que se llama sobre un hijo es la observación dada que lee el constructor con función (`saboresDe` en Recetas).
+- Cuando hacen falta dos datos de cada parte, se devuelven juntos en una tupla (`pasosHastaBloqueo` en Incidente).
+- Las funciones del ej. 5 de Recetas combinan varias, pero son sobre listas y son el último ejercicio: no cuentan.
+
 ## 7. La demostración
 
 | Parcial | Propiedad | De dónde sale el lema |
