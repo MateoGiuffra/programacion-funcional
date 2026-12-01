@@ -7,6 +7,8 @@
 ╠══════════════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╣
 ║ Aprobado (8) ║  B   │  B   │  B   │  B   │  B   ║ B--  │  B   │  B   │R+[?] ║  B   │  B   │  B   │  B   ║  B-  │  B   │  B-  │  B   │B--[?]║ B--  │R--[?]║
 ╠══════════════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╣
+║ Aprobado (7) ║  B-  │  B   │ B--  │R+[?] │  B   ║  B-  │  B   │  R   │  R   ║  B   │  B   │  B   │  B   ║  B-  │  B-  │  B-  │B-[?] │  B   ║  —   │  —   ║
+╠══════════════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╣
 ║ Rendido      ║  B   │  B   │  R-  │  B-  │  R-  ║  R-  │  B-  │R-[?] │  —   ║  B   │  B   │  B-  │  B   ║  B   │ R--  │ R--  │  B   │R-[?] ║  R-  │  R-  ║
 ╠══════════════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╬══════╪══════╪══════╪══════╪══════╬══════╪══════╣
 ║ Intento 1    ║  B   │  B   │ R--  │  B   │R--/R-║ R-/R │  B   │  R-  │  —   ║  B   │  B   │  B   │  B   ║  B   │ R--  │ R--  │  B   │  R-  ║R--/R-│R--/R-║
@@ -21,12 +23,14 @@
 ╚══════════════╩══════╧══════╧══════╧══════╧══════╩══════╧══════╧══════╧══════╩══════╧══════╧══════╧══════╩══════╧══════╧══════╧══════╧══════╩══════╧══════╝
 ```
 
-| | Aprobado (8) | Rendido | Intento 1 | Intento 2 | Intento 3 | Intento 4 | Intento 5 |
-|---|---|---|---|---|---|---|---|
-| Zona B (de 20) | 18 | 10 | 10 | 13 | 15 | 15 | 18 |
-| En — | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
+| | Aprobado (8) | Aprobado (7) | Rendido | Intento 1 | Intento 2 | Intento 3 | Intento 4 | Intento 5 |
+|---|---|---|---|---|---|---|---|---|
+| Zona B (de 20) | 18 | 15 | 10 | 10 | 13 | 15 | 15 | 18 |
+| En — | 0 | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 **2:** PL planteo · CB caso base · CI casos inductivos · LE lema
 **3:** ET estructural, tipo · ED estructural, definición · PT primitiva, tipo · PD primitiva, definición
 
-**Aprobado (8):** grilla real de otra resolución del mismo parcial (D), la meta a igualar. **Rendido:** letras del profe. **Intentos:** letras estimadas; marcas en `receta-intento-NN.md`.
+**Aprobado (8)** y **Aprobado (7):** grillas reales de otras resoluciones del mismo parcial (D y E). **Rendido:** letras del profe. **Intentos:** letras estimadas; marcas en `receta-intento-NN.md`.
+
+**Contra el 7:** los intentos 3 a 5 igualan o superan su zona B (15). El 7 tenía el lema en `R` (enunciado, sin demo); acá sigue en `—`.

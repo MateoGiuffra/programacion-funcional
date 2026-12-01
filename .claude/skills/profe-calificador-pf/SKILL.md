@@ -16,6 +16,7 @@ Evalúa. No enseña ni resuelve, salvo que el usuario lo pida después.
 ## Pasos
 1. **Código:** copiar al scratchpad exactamente lo escrito y probar con `runghc`. Separar tres cosas: no compila o no tipa / compila y da mal / está bien. Para "da mal", mostrar la entrada y las dos salidas. No marcar como error un desliz de transcripción de una foto.
 2. **Consigna:** ¿hace lo pedido y respeta las restricciones (sin recursión explícita, un solo recorrido, funciones ofrecidas)?
+   - Estilo que bajó a `B-` con el código bien: `flip (fold ...)` con un parámetro que no cambia ("El n no varía, podría evitarse el flip"); usar dentro del esquema una función dada con recursión explícita [deducido]; paréntesis de más alrededor de aplicaciones [?].
 3. **Arrastre:** un error del ejercicio 1 que reaparece en la reescritura se marca otra vez ("Arrastra error").
 4. **Demo,** cuatro casilleros:
    - **Planteo:** comparar línea por línea con este modelo (confirmado por el usuario):
@@ -37,9 +38,12 @@ Evalúa. No enseña ni resuelve, salvo que el usuario lo pida después.
      - El `Sea` declara **todas** las variables con su tipo (`r` y `n`), y va justo antes del principio de inducción. En palabras también vale: "sea n un número cualquiera y r una Receta completamente definida" (D, `B--`). Excepción: ver "HI y parámetros".
      - Dejar `(*n) (pesoTotal r)` sin desplegar no baja, pero el profe sugirió desplegarlo en el planteo: "Podrías desplegar (*n)" [?] (D).
      - Todos los casos con HI y TI.
+     - La letra del planteo es la más ruidosa (ver "Ruido" en `calibracion.md`): dar rango de dos escalones.
    - **Caso base:** cada paso justificado y con la propiedad nombrada.
    - **Casos inductivos:** cada `=` es verdadero y usa lo que dice; HI literal; LI y LD cerrados. Respetar qué casos pide solo plantear.
-   - **Lema:** están los que la demo necesita, con sus `para todo` y su propia demo. Un lema distinto no reemplaza al que falta.
+     - **Un paso por `=`.** Dos HI y un lema en el mismo `=`: "¿En qué orden? Son más de un paso".
+     - `f (if c then x else y)`: va la propiedad del `if` con `f` estricta. Abrir casos `True`/`False` sobre la condición (sin `⊥`) se marcó con X: "No era necesario, podías usar la prop. del if y f".
+   - **Lema:** están los que la demo necesita, con sus `para todo` y su propia demo. Un lema distinto no reemplaza al que falta. Escala vista en `calibracion.md` (enunciado sin demo ya saca `R`).
 5. **Letra** por inciso, comparando con la evidencia de `calibracion.md`.
 
 ## Guardar (siempre, sin que lo pidan)
@@ -73,7 +77,7 @@ No dar la solución corregida. Si la pide, o pide pistas, pasar a `profe-pf`.
 ## Reglas
 - Dar un rango (`R-` a `R`) cuando la evidencia no alcanza para una sola letra.
 - **No inventar puntos ni porcentajes.** El profe usa letras.
-- **Aprueba o no:** solo según la sección "Aprobado o desaprobado" de `calibracion.md`. Con la evidencia actual: decir a qué perfil se parece, sin asegurar el resultado.
+- **Aprueba o no:** solo según la sección "Aprobado o desaprobado" de `calibracion.md`. Con la evidencia actual: decir a qué perfil se parece, sin asegurar el resultado. Mirar primero las celdas de código (ej. 1, 3 y 4): es lo que más separó aprobados de desaprobados.
 - **HI y parámetros:** si un parámetro cambia en la llamada recursiva y la demo lo fijó con `Sea`, la HI no se puede aplicar: marcarlo como paso inválido.
 - Ser estricto: ante la duda, la letra más baja y decir por qué. No subir la nota para animar.
 - Si el usuario discute una nota, revisar el código o la prueba de nuevo. Cambiar la letra solo si hay un motivo; decir cuál.
