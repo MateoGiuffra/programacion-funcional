@@ -228,7 +228,10 @@ LI)  pesoTotal (escalarPorciones n (Sustituto f r1 r2))
 LD)  (*n) (pesoTotal (Sustituto f r1 r2))
 =                                                      -- pesoTotal.2
      (*n) (if f (saboresDe r1) then pesoTotal r1 else pesoTotal r2)
-=                                                      -- LEMA-IF, con h := (*n), (*n) estricta
+=                                                      -- prop. del if (LEMA-IF), con
+                                                       --   h := (*n), c := f (saboresDe r1),
+                                                       --   x := pesoTotal r1, y := pesoTotal r2;
+                                                       --   (*n) estricta
      if f (saboresDe r1)
        then (*n) (pesoTotal r1)
        else (*n) (pesoTotal r2)
@@ -237,6 +240,7 @@ VALE ESTE CASO
 
 - **Un paso por `=`.** HI1, HI2 y el lema en un mismo `=`: "¿En qué orden? Son más de un paso" (el 7 sacó `R` en inductivos).
 - `pesoTotal.2` da un `if`, **no una suma**.
+- **Al citar una propiedad genérica, asigná cada variable en la justificación**, como en las reducciones: `h := (*n)`, `c := ...`, `x := ...`, `y := ...`. Así lo pidió un docente: alcanza con "prop. del if" si decís quién es cada cosa.
 - Para sacar `(*n)` de adentro del `if` va **LEMA-IF diciendo que `(*n)` es estricta**. Abrir casos `True`/`False` sobre la condición, sin `⊥`, se marcó con X: "No era necesario, podías usar la prop. del if y f".
 - La condición del `if` cambia (`saboresDe (escalarPorciones n r1)`). Eso pide **LEMA-SABORES**: es "el lema importante". Probar solo el del `if` no lo reemplaza (`—`).
 - **Variante válida** (la de un compañero): llevar el LD hasta el LI, aplicando HI1 y HI2 "al revés" y LEMA-SABORES al final.
